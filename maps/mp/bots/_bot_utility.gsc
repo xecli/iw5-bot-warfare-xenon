@@ -1215,6 +1215,50 @@ parseTokensIntoWaypoint( tokens )
 }
 
 /*
+	Returns a bot's name to be used. Reads from botnames.txt
+*/
+getABotName()
+{
+	if ( !isdefined( level.bot_names ) )
+	{
+		level.bot_names = [];
+		
+		if ( getdvar( "temp_dvar_bot_name_cursor" ) == "" )
+		{
+			setdvar( "temp_dvar_bot_name_cursor", 0 );
+		}
+		
+		filename = "botnames.txt";
+		
+		if ( BotBuiltinFileExists( filename ) )
+		{
+			file_handle = BotBuiltinFileOpen( filename, "read" );
+			
+			if ( file_handle > 0 )
+			{
+				for ( line = BotBuiltinReadLine( file_handle ); isdefined( line ); line = BotBuiltinReadLine( file_handle ) )
+				{
+					level.bot_names[ level.bot_names.size ] = line;
+				}
+				
+				BotBuiltinFileClose( file_handle );
+			}
+		}
+	}
+	
+	if ( !level.bot_names.size )
+	{
+		return undefined;
+	}
+	
+	cur = getdvarint( "temp_dvar_bot_name_cursor" );
+	name = level.bot_names[ cur % level.bot_names.size ];
+	setdvar( "temp_dvar_bot_name_cursor", cur + 1 );
+	
+	return name;
+}
+
+/*
 	Loads waypoints from file
 */
 readWpsFromFile( mapname )
