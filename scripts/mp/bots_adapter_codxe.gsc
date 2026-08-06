@@ -1,9 +1,11 @@
 init()
 {
 	level.bot_builtins["printconsole"] = ::do_printconsole;
-	level.bot_builtins["filewrite"] = ::do_filewrite;
-	level.bot_builtins["fileread"] = ::do_fileread;
 	level.bot_builtins["fileexists"] = ::do_fileexists;
+	level.bot_builtins["fs_fopen"] = ::do_fs_fopen;
+	level.bot_builtins["fs_fclose"] = ::do_fs_fclose;
+	level.bot_builtins["fs_readline"] = ::do_fs_readline;
+	level.bot_builtins["fs_writeline"] = ::do_fs_writeline;
 	level.bot_builtins["botaction"] = ::do_botaction;
 	level.bot_builtins["botstop"] = ::do_botstop;
 	level.bot_builtins["botmovement"] = ::do_botmovement;
@@ -17,21 +19,39 @@ do_printconsole( s )
 	println( s );
 }
 
-do_filewrite( file, contents, mode )
-{
-	file = "scriptdata/" + file;
-}
-
-do_fileread( file )
-{
-	file = "scriptdata/" + file;
-	return undefined;
-}
-
 do_fileexists( file )
 {
 	file = "scriptdata/" + file;
-	return false;
+	file_handle = openfile( file, "read" );
+
+	if ( file_handle <= 0 )
+	{
+		return false;
+	}
+
+	closefile( file_handle );
+	return true;
+}
+
+do_fs_fopen( file, mode )
+{
+	file = "scriptdata/" + file;
+	return openfile( file, mode );
+}
+
+do_fs_fclose( file_handle )
+{
+	return closefile( file_handle );
+}
+
+do_fs_readline( file_handle )
+{
+	return freadln( file_handle );
+}
+
+do_fs_writeline( file_handle, contents )
+{
+	return fprintln( file_handle, contents );
 }
 
 do_botaction( action )

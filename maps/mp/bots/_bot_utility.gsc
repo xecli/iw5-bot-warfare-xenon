@@ -46,30 +46,6 @@ BotBuiltinPrintConsole( s )
 }
 
 /*
-	Writes to the file, mode can be "append" or "write"
-*/
-BotBuiltinFileWrite( file, contents, mode )
-{
-	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "filewrite" ] ) )
-	{
-		[[ level.bot_builtins[ "filewrite" ] ]]( file, contents, mode );
-	}
-}
-
-/*
-	Returns the whole file as a string
-*/
-BotBuiltinFileRead( file )
-{
-	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "fileread" ] ) )
-	{
-		return [[ level.bot_builtins[ "fileread" ] ]]( file );
-	}
-	
-	return undefined;
-}
-
-/*
 	Test if a file exists
 */
 BotBuiltinFileExists( file )
@@ -79,6 +55,58 @@ BotBuiltinFileExists( file )
 		return [[ level.bot_builtins[ "fileexists" ] ]]( file );
 	}
 	
+	return false;
+}
+
+/*
+	Opens a file and returns its handle
+*/
+BotBuiltinFileOpen( file, mode )
+{
+	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "fs_fopen" ] ) )
+	{
+		return [[ level.bot_builtins[ "fs_fopen" ] ]]( file, mode );
+	}
+
+	return 0;
+}
+
+/*
+	Closes an open file handle
+*/
+BotBuiltinFileClose( file_handle )
+{
+	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "fs_fclose" ] ) )
+	{
+		return [[ level.bot_builtins[ "fs_fclose" ] ]]( file_handle );
+	}
+
+	return false;
+}
+
+/*
+	Reads one line from an open file
+*/
+BotBuiltinReadLine( file_handle )
+{
+	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "fs_readline" ] ) )
+	{
+		return [[ level.bot_builtins[ "fs_readline" ] ]]( file_handle );
+	}
+
+	return undefined;
+}
+
+/*
+	Writes one line to an open file
+*/
+BotBuiltinWriteLine( file_handle, contents )
+{
+	if ( isdefined( level.bot_builtins ) && isdefined( level.bot_builtins[ "fs_writeline" ] ) )
+	{
+		return [[ level.bot_builtins[ "fs_writeline" ] ]]( file_handle, contents );
+	}
+
 	return false;
 }
 
@@ -1187,61 +1215,6 @@ parseTokensIntoWaypoint( tokens )
 }
 
 /*
-	Function to extract lines from a file specified by 'filename' and store them in a result structure.
-*/
-getWaypointLinesFromFile( filename )
-{
-	// Create a structure to store the result, including an array to hold individual lines.
-	result = spawnstruct();
-	result.lines = [];
-	
-	// Read the entire content of the file into the 'waypointStr' variable.
-	// Note: max string length in GSC is 65535.
-	waypointStr = BotBuiltinFileRead( filename );
-	
-	// If the file is empty or not defined, return the empty result structure.
-	if ( !isdefined( waypointStr ) )
-	{
-		return result;
-	}
-	
-	// Variables to track the current line's character count and starting position.
-	linecount = 0;
-	linestart = 0;
-	
-	// Iterate through each character in the 'waypointStr'.
-	for ( i = 0; i < waypointStr.size; i++ )
-	{
-		// Check for newline characters '\n' or '\r'.
-		if ( waypointStr[ i ] == "\n" || waypointStr[ i ] == "\r" )
-		{
-			// Extract the current line using 'getsubstr' and store it in the result array.
-			result.lines[ result.lines.size ] = getsubstr( waypointStr, linestart, linestart + linecount );
-			
-			// If the newline is '\r\n', skip the next character.
-			if ( waypointStr[ i ] == "\r" && i < waypointStr.size - 1 && waypointStr[ i + 1 ] == "\n" )
-			{
-				i++;
-			}
-			
-			// Reset linecount and update linestart for the next line.
-			linecount = 0;
-			linestart = i + 1;
-			continue;
-		}
-		
-		// Increment linecount for the current line.
-		linecount++;
-	}
-	
-	// Store the last line (or the only line if there are no newline characters) in the result array.
-	result.lines[ result.lines.size ] = getsubstr( waypointStr, linestart, linestart + linecount );
-	
-	// Return the result structure containing the array of extracted lines.
-	return result;
-}
-
-/*
 	Loads waypoints from file
 */
 readWpsFromFile( mapname )
@@ -1254,29 +1227,44 @@ readWpsFromFile( mapname )
 		return waypoints;
 	}
 	
-	res = getWaypointLinesFromFile( filename );
-	
-	if ( !res.lines.size )
+	file_handle = BotBuiltinFileOpen( filename, "read" );
+
+	if ( file_handle <= 0 )
 	{
 		return waypoints;
 	}
 	
 	BotBuiltinPrintConsole( "Attempting to read waypoints from " + filename );
 	
-	waypointCount = int( res.lines[ 0 ] );
+	first_line = BotBuiltinReadLine( file_handle );
+
+	if ( !isdefined( first_line ) )
+	{
+		BotBuiltinFileClose( file_handle );
+		return waypoints;
+	}
+
+	waypointCount = int( first_line );
 	
 	for ( i = 1; i <= waypointCount; i++ )
 	{
-		tokens = strtok( res.lines[ i ], "," );
+		line = BotBuiltinReadLine( file_handle );
+
+		if ( !isdefined( line ) )
+		{
+			break;
+		}
+
+		tokens = strtok( line, "," );
 		
 		waypoint = parseTokensIntoWaypoint( tokens );
 		
 		waypoints[ i - 1 ] = waypoint;
 	}
+
+	BotBuiltinFileClose( file_handle );
 	
 	return waypoints;
-	
-	return [];
 }
 
 /*

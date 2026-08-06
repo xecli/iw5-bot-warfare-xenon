@@ -607,7 +607,12 @@ watchSaveWaypointsCommand()
 		println( "********* Start Bot Warfare WPDump *********" );
 		println( level.waypointcount );
 		
-		BotBuiltinFileWrite( filename, level.waypointcount + "\n", "write" );
+		file_handle = BotBuiltinFileOpen( filename, "write" );
+
+		if ( file_handle > 0 )
+		{
+			BotBuiltinWriteLine( file_handle, level.waypointcount );
+		}
 		
 		for ( i = 0; i < level.waypointcount; i++ )
 		{
@@ -647,7 +652,16 @@ watchSaveWaypointsCommand()
 			}
 			
 			println( str );
-			BotBuiltinFileWrite( filename, str + "\n", "append" );
+
+			if ( file_handle > 0 )
+			{
+				BotBuiltinWriteLine( file_handle, str );
+			}
+		}
+
+		if ( file_handle > 0 )
+		{
+			BotBuiltinFileClose( file_handle );
 		}
 		
 		println( "\n\n\n\n\n\n" );
