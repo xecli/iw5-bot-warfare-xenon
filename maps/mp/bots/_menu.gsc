@@ -541,8 +541,6 @@ ShowOptionOn( variable )
 			self freezecontrols( true );
 		}
 		
-		self setclientdvar( "r_blur", "5" );
-		self setclientdvar( "sc_blur", "4" );
 		self addOptions();
 		
 		if ( self.submenu == "Main" )
@@ -676,18 +674,18 @@ ExitMenu()
 	self.menuopen = false;
 	self notify( "exit" );
 	
-	self setclientdvar( "r_blur", "0" );
-	self setclientdvar( "sc_blur", "2" );
 	self MenuHudClose();
 }
 
 MenuHudOpen()
 {
+	self setblurforplayer( 5, 0.1 );
 	self setclientdvar( "compassSize", "0.001" );
 }
 
 MenuHudClose()
 {
+	self setblurforplayer( 0, 0.1 );
 	self setclientdvar( "compassSize", "1" );
 }
 
