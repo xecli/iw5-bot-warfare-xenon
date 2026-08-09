@@ -13,7 +13,6 @@ codecallback_startgametype()
 
         level.bot_builtins = [];
         scripts\mp\bots_adapter_codxe::init();
-        setdvar( "bots_manage_add", 0 );
         level thread scripts\mp\bots::init();
         level thread scripts\mp\bots_menu::init();
         level thread scripts\mp\bots_wp_editor::init();
