@@ -1,0 +1,7 @@
+924e2af2f29dd870e6c6ade871c362fe4607b35f093b2f96ae0d77512292192b *./maps/mp/bots/_bot.gscbin
+1c01feef75757d8bc16a78093cb8b57a51181f235db760334362120cd00cc3e3 *./maps/mp/bots/_bot_internal.gscbin
+e10c6a83d1c887f7f8fc72ac1b1e6c308d56e623421b80f0a34ce339756904c7 *./maps/mp/bots/_bot_script.gscbin
+f258f3afcd9e828c35a02c35c54d75064765e9d61baeaf2c66602536426234dc *./maps/mp/bots/_bot_utility.gscbin
+50bdf4c3943468310dba72ca82804356371bc31d27311679923109f996e47221 *./maps/mp/bots/_menu.gscbin
+1ebb1792c3f39d18122d4ff0304f48bc82497a7ef657bc80b6fcff2a45e4a9ce *./maps/mp/bots/_wp_editor.gscbin
+42454fe487d8198a5bcdf8674f80744b1488cad5934ef0f61467d33e706857f3 *./maps/mp/bots/waypoints/_custom_map.gscbin

@@ -1,0 +1,11 @@
+>game,IW5Xenon
+>language,english
+
+scriptfile,scripts/bot_warfare
+scriptfile,maps/mp/bots/_bot
+scriptfile,maps/mp/bots/_bot_internal
+scriptfile,maps/mp/bots/_bot_script
+scriptfile,maps/mp/bots/_bot_utility
+scriptfile,maps/mp/bots/_menu
+scriptfile,maps/mp/bots/_wp_editor
+scriptfile,maps/mp/bots/waypoints/_custom_map
