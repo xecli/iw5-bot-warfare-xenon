@@ -1,6 +1,27 @@
-# Bot Warfare 2.4.1-XenonSE for MW3 Xbox 360
+<!-- header: docs/images/header.png (888x350, owner) -->
+<!-- <p align="center"><img src="docs/images/header.png" alt="Bot Warfare 2.4.1-XenonSE header" width="888"></p> -->
 
-**Release: Bot Warfare 2.4.1-XenonSE** for CodXe IW5 v0.1.0-beta.1 (Modern Warfare 3, Xbox 360, TU24)
+<h1 align="center">Bot Warfare 2.4.1-XenonSE for MW3 Xbox 360</h1>
+
+<p align="center">
+  Bots for Modern Warfare 3 multiplayer on the Xbox 360, with a host menu built for a TV and a controller.
+</p>
+
+<p align="center">
+  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-orange" alt="Release 2.4.1-XenonSE"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/platform-Xbox%20360%20%7C%20MW3%20TU24-107C10" alt="Platform: Xbox 360, MW3 TU24"></a>
+  <a href="https://github.com/xecli/codxe"><img src="https://img.shields.io/badge/requires-CoD%20Xe%20IW5%20v0.1.0--beta.1-8A2BE2" alt="Requires CoD Xe IW5 v0.1.0-beta.1"></a>
+  <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20use%20with%20credit-lightgrey" alt="Licence: free use with credit"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><b>Download</b></a> ·
+  <a href="#documentation"><b>Documentation</b></a> ·
+  <a href="#reporting-problems"><b>Report a problem</b></a> ·
+  <a href="#credits-and-upstream"><b>Credits</b></a>
+  <br>
+  <sub>Release: Bot Warfare 2.4.1-XenonSE for CodXe IW5 v0.1.0-beta.1 (Modern Warfare 3, Xbox 360, TU24)</sub>
+</p>
 
 Computer-controlled players (bots) for Call of Duty: Modern Warfare 3 multiplayer on the Xbox 360, run as a
 [CodXe](https://github.com/xecli/codxe) mod. Bots join, pick classes, move along waypoints, fight, play the objectives
@@ -8,6 +29,14 @@ and use kill streaks in private matches, System Link and split screen. The host 
 in-game menu built for a TV and a controller. 2.4.1-XenonSE is based on Bot Warfare by INeedGames / INeedBots and the
 first Xbox 360 port, 2.4.1-xenon, by Michael Oliver (codxenon). It is for players with a modded console running
 CodXe IW5 who want to play against or alongside bots.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/images/menu.png"><img src="docs/images/menu.png" width="280" alt="Close-up of the Bot Warfare host menu: Add bots, Kick a bot, Preset, Difficulty, Fill lobby"></a><br><sub>The host menu, first page</sub></td>
+    <td align="center" width="33%"><a href="docs/images/menu-in-match.jpg"><img src="docs/images/menu-in-match.jpg" width="280" alt="The Bot Warfare host menu open during a match"></a><br><sub>The menu in a match (d-pad down)</sub></td>
+    <td align="center" width="33%"><a href="docs/images/scoreboard.jpg"><img src="docs/images/scoreboard.jpg" width="280" alt="Free-for-all scoreboard with 18 players, bots with clan tags, ranks and emblems"></a><br><sub>A full lobby: names, clan tags, ranks and emblems</sub></td>
+  </tr>
+</table>
 
 ## Requirements
 
@@ -35,6 +64,11 @@ into the same mod folder.
 
 ### Bots
 
+Bot Warfare's bots with realistic names, clan tags, ranks and emblems, and waypoints for 42 maps.
+
+<details>
+<summary>Bot features</summary>
+
 | Feature | Details |
 |---|---|
 | Bot Warfare's bots | Bots pick classes, follow waypoints, fight, play the objectives, use kill streaks, camp and throw grenades, as in Bot Warfare 2.4.1. [README.bot-warfare.md](README.bot-warfare.md) |
@@ -43,7 +77,14 @@ into the same mod folder.
 | Ranks and emblems | Rank, prestige (0 to 10), title and emblem per bot, spread like a real lobby's and allowed for its rank (`bots_port_identity`). [Dvars](#dvars) |
 | Waypoints | 42 maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On other maps bots fight what they see, and the feed says the map has no waypoints. [Known limits](#known-limits) |
 
+</details>
+
 ### Host menu
+
+Two controller-friendly pages: add and kick bots, presets, fill lobby up to 9v9, themes and save as default.
+
+<details>
+<summary>Menu features</summary>
 
 | Feature | Details |
 |---|---|
@@ -56,6 +97,8 @@ into the same mod folder.
 | Themes | Dark, CodXe, Blue and Contrast (`bots_menu_theme`). [Dvars](#dvars) |
 | Save as default | Writes the current settings to `scriptdata\bw_defaults.txt`, read at the first map of every launch. [Menu rows](#menu-rows) |
 | Clear feedback | Green feed lines for done, yellow for refused or warnings. [Fixes](#fixes) |
+
+</details>
 
 ### Performance
 
@@ -94,6 +137,11 @@ menu is open, so the two do not clash.
 
 ### Menu rows
 
+Ten rows on the **Bot Warfare** page and eleven on **More settings**.
+
+<details>
+<summary>All menu rows</summary>
+
 | Page | Row | D-pad left / right; A does |
 |---|---|---|
 | Bot Warfare | `Add bots < N >` | left/right: N from 1 to 17; A: adds N bots (what fits; `Lobby full (n/max)` when none fits) |
@@ -114,12 +162,20 @@ menu is open, so the two do not clash.
 | | `Theme` | Dark, CodXe, Blue, Contrast |
 | | `Save as default` | writes `scriptdata\bw_defaults.txt` |
 
+</details>
+
 On the value rows (`Preset` to `Theme`) d-pad right and A give the next value in the order shown, d-pad left the
 one before. D-pad down goes back from `More settings`.
 
 ## Dvars
 
 The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-warfare.md)):
+
+`bots_port_menu`, `bots_menu_theme`, `bots_port_fill`, `bots_port_names`, `bots_port_identity`, `bots_port_perf`,
+`bots_port_opt` and more; the defaults give the menu, names, ranks and performance changes described above.
+
+<details>
+<summary>All XenonSE dvars</summary>
 
 | Dvar | Default | Meaning |
 |---|---|---|
@@ -136,9 +192,16 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 | `bots_port_opt` | 223 | with `bots_port_perf` 1 or more, one bit each: 1 target search over the players CodXe finds in view, 2 the look done by CodXe, 4 vest box list twice a second, 8 Bot Warfare's own menu text four times a second, 16 team and class polls twice a second, 64 bone tests by CodXe, 128 movement, aim and last stand threads as one. Bits 1, 2 and 64 fall back to the script on a CodXe without the native bot helpers |
 | `bots_loadout_prestige` | -2 | random prestige for the weapons pick (Bot Warfare's default gives every bot the first player's) |
 
+</details>
+
 ## Fixes
 
-Compared with Bot Warfare 2.4.1 and the first Xbox port 2.4.1-xenon:
+Compared with Bot Warfare 2.4.1 and the first Xbox port 2.4.1-xenon: start-up on current CodXe, the server stop at
+the first bot join, names, ranks and clan tags, the full-lobby message, readable menu and feed lines, script time,
+and maps without waypoints.
+
+<details>
+<summary>All fixes (symptom, cause and fix)</summary>
 
 - **Start-up broke on current CodXe.** The old port replaced the stock callback script with a larger one, which
   CodXe now refuses, and used loose script files CodXe no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
@@ -164,6 +227,8 @@ Compared with Bot Warfare 2.4.1 and the first Xbox port 2.4.1-xenon:
   and bots that spawned together all traced in the same frame. Each is throttled, spread or done by CodXe (see
   `bots_port_perf` and `bots_port_opt`); the bots' decisions stay Bot Warfare's.
 - **No sign on the console when a map has no waypoints.** A yellow feed line, three times.
+
+</details>
 
 ## Documentation
 
@@ -224,6 +289,13 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
 
 ## Changelog
 
+- **2.4.1-XenonSE**: the new host menu, realistic bot names, clan tags and ranks, start-up on current CodXe and less
+  script work per bot.
+- **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CodXe.
+
+<details>
+<summary>Full changelog</summary>
+
 - **2.4.1-XenonSE**: the new host menu (two pages, themes, presets, fill lobby with 6v6 and 9v9, humans vs bots,
   rebalance, freeze, kick a chosen bot, names and clan tags on or off, save as default, `Lobby full` instead of a
   false "Adding" line, coloured feed lines); 300 gamertag-style names and clan tags; ranks, prestige, titles and
@@ -232,6 +304,8 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
   d-pad left/right change values, `Add bots` picks 1 to 17 in one row, no killstreak from d-pad right while the
   menu is open; `Kick a bot` shows `< name >` like the other value rows.
 - **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CodXe.
+
+</details>
 
 ## Credits and upstream
 
