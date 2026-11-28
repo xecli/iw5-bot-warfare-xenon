@@ -32,14 +32,14 @@ servers, mod it and merge mods with it, just give credit where credit is due". T
 
 ## Install
 
-1. A current CodXe build for IW5 (Modern Warfare 3, TU24) on the console, with its `newscripts`, `gsc`, `bots`,
-   `usermaps` and `overrides` modules on (the default).
+1. [CodXe](https://github.com/xecli/codxe) IW5 v0.1.0-beta.1 or later (Modern Warfare 3, TU24) on the console, with
+   its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default).
 2. Make the folder `Hdd:\Games\Modern Warfare 3\_codxe\games\iw5\mods\bot_warfare\` and copy into it:
    - `xenonse/package/mod.ff`;
    - the `scriptdata` folder of this repository (`botnames.txt`, `clantags.txt`, `waypoints\*_wp.csv`).
 
    `sh xenonse/build.sh ...` also puts the whole folder together in `xenonse/out/mods/bot_warfare/`.
-3. `_codxe\games\iw5\codxe.json`: `{"active_mod": "bot_warfare"}`. With another mod, on CodXe builds with base mods:
+3. `_codxe\games\iw5\codxe.json`: `{"active_mod": "bot_warfare"}`. With another mod:
    `{"base_mods": ["bot_warfare"], "active_mod": "<other mod>"}`.
 4. The `_codxe\mods\bot_warfare` folder of 2.4.1-xenon is not read any more.
 
@@ -84,7 +84,8 @@ it, as with Bot Warfare's own menu). The rows (2.4.1-XenonSE, see Changes):
 | | `Save as default` | writes `scriptdata\bw_defaults.txt` |
 
 On the value rows (`Preset` to `Theme`) d-pad right and A give the next value in the order shown, d-pad left the
-one before. D-pad down goes back from `More settings`. The `rx_menu` port uses d-pad up and left, X and B, but
+one before. D-pad down goes back from `More settings`. The `rx_menu` port of the
+[IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection) uses d-pad up and left, X and B, but
 only while its own menu is open, and Bot Warfare uses d-pad left/right only while its menu is open, so the two
 do not clash.
 
