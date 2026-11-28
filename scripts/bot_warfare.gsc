@@ -1400,13 +1400,18 @@ port_lookat_script( var_0, var_1, var_2, var_3 )
 
 // port (2.4.1-XenonSE): the host menu. Takes the place of Bot Warfare's _menu (still in mod.ff; bots_port_menu 0
 // at map start brings it back). Same buttons as Bot Warfare's: d-pad down opens it, goes back from the second page
-// and closes it from the first; LT and RT move; A chooses. A panel at the right edge of the screen: a title bar
-// ("Bot Warfare", the version in small dim text after it, the bot count on the right), eleven rows of a label and a
-// value, a highlight bar and a line with the buttons. Two pages:
-//   Bot Warfare:   Add bots (N), Add N bots now, Kick a bot (name), Confirm kick, Remove all bots, Preset,
-//                  Difficulty, Fill lobby, Humans vs bots, Rebalance teams now, More settings
+// and closes it from the first; LT and RT move; A chooses; d-pad left and right step the value of the row (left
+// the previous value, right the next; A on a value row steps to the next value too, except on Add bots, where A
+// adds the N bots shown). A panel at the right edge of the screen: a title bar ("Bot Warfare", the version in
+// small dim text after it, the bot count on the right), up to eleven rows of a label and a value, a highlight bar
+// and a line with the buttons. Rows that d-pad left and right change show their value as "< value >" (except
+// Kick a bot, whose value is the bot's own name, see port_menu_kickvalue). Two pages:
+//   Bot Warfare:   Add bots (N), Kick a bot (name), Confirm kick, Remove all bots, Preset, Difficulty,
+//                  Fill lobby, Humans vs bots, Rebalance teams now, More settings (ten rows; the eleventh is empty)
 //   More settings: Bot team, Killstreaks, Objectives, Camping, Grenades, Good classes only, Reaction speed,
 //                  Freeze bots, Names and clan tags, Theme, Save as default
+// While the menu is open weapon switching is turned off (port_menu_noswitch), so d-pad right (the killstreak
+// button, +actionslot 4) and d-pad left (+actionslot 3) only change the menu.
 // The settings are Bot Warfare's dvars (and a few of the port's, bots_port_*); the rest of Bot Warfare's dvars stay
 // available. Four colour themes (dvar bots_menu_theme, the Theme row cycles them). A row is greyed while another
 // setting decides it (Bot team while Fill lobby is 6v6 or 9v9, or while Humans vs bots is on).
@@ -1458,7 +1463,6 @@ port_menu_level()
 	level.bwm_labels = [];
 	level.bwm_ids = [];
 	port_menu_row( "main", "Add bots", "addn" );
-	port_menu_row( "main", "Add bots now", "addnow" );
 	port_menu_row( "main", "Kick a bot", "kickpick" );
 	port_menu_row( "main", "Confirm kick", "kick" );
 	port_menu_row( "main", "Remove all bots", "kickall" );
@@ -1482,21 +1486,13 @@ port_menu_level()
 
 	level.bwm_version = "2.4.1-XenonSE";
 	level.bwm_hint = [];
-	level.bwm_hint["main"] = "[{+speed_throw}] [{+attack}] move   [{+gostand}] select   [{+actionslot 2}] close";
-	level.bwm_hint["more"] = "[{+speed_throw}] [{+attack}] move   [{+gostand}] select   [{+actionslot 2}] back";
+	level.bwm_hint["main"] = "[{+speed_throw}][{+attack}] move  [{+actionslot 3}][{+actionslot 4}] change  [{+gostand}] select  [{+actionslot 2}] close";
+	level.bwm_hint["more"] = "[{+speed_throw}][{+attack}] move  [{+actionslot 3}][{+actionslot 4}] change  [{+gostand}] select  [{+actionslot 2}] back";
 
-	// Add bots: the numbers A steps through (only those that fit in the free slots)
+	// Add bots: the numbers d-pad left and right step through (all of them, wrapping; A adds what fits)
 	level.bwm_addn = [];
-	level.bwm_addn[0] = 1;
-	level.bwm_addn[1] = 2;
-	level.bwm_addn[2] = 3;
-	level.bwm_addn[3] = 4;
-	level.bwm_addn[4] = 5;
-	level.bwm_addn[5] = 6;
-	level.bwm_addn[6] = 8;
-	level.bwm_addn[7] = 10;
-	level.bwm_addn[8] = 12;
-	level.bwm_addn[9] = 17;
+	for ( i = 0; i < 17; i++ )
+		level.bwm_addn[i] = i + 1;
 
 	// panel, its opacity, title bar, highlight bar, row text, selected row text, value text, title text, button line
 	// and version, greyed row
@@ -1570,6 +1566,9 @@ port_menu_player()
 	self thread port_menu_key( "+speed_throw", "up" );
 	self thread port_menu_key( "+attack", "down" );
 	self thread port_menu_key( "+gostand", "ok" );
+	// d-pad left and right: noted always, used only while this menu is open (below)
+	self thread port_menu_key( "+actionslot 3", "left" );
+	self thread port_menu_key( "+actionslot 4", "right" );
 	self thread port_menu_greet();
 	tick = 0;
 
@@ -1621,13 +1620,15 @@ port_menu_player()
 		if ( !self.bwm_open )
 			continue;
 
+		rows = level.bwm_ids[self.bwm_page].size;
+
 		if ( key == "up" )
 		{
 			self playlocalsound( "mouse_over" );
 			sel = self.bwm_sel - 1;
 
 			if ( sel < 0 )
-				sel = level.bwm_rows - 1;
+				sel = rows - 1;
 
 			self port_menu_move( sel );
 		}
@@ -1636,7 +1637,7 @@ port_menu_player()
 			self playlocalsound( "mouse_over" );
 			sel = self.bwm_sel + 1;
 
-			if ( sel >= level.bwm_rows )
+			if ( sel >= rows )
 				sel = 0;
 
 			self port_menu_move( sel );
@@ -1645,6 +1646,24 @@ port_menu_player()
 		{
 			self playlocalsound( "mouse_click" );
 			self port_menu_choose();
+		}
+		else if ( key == "left" || key == "right" )
+		{
+			// only rows with a value; nothing (no sound) on the others
+			id = level.bwm_ids[self.bwm_page][self.bwm_sel];
+
+			if ( !port_menu_stepper( id ) )
+				continue;
+
+			self playlocalsound( "mouse_over" );
+
+			if ( key == "left" )
+				self port_menu_step( id, -1 );
+			else
+				self port_menu_step( id, 1 );
+
+			self port_menu_labels();
+			self port_menu_values();
 		}
 	}
 }
@@ -1674,7 +1693,7 @@ port_menu_greet()
 
 	self.pers["bwm_greeted"] = 1;
 	wait 6;
-	self iprintln( "^2Bot Warfare " + level.bwm_version + ": press [{+actionslot 2}] for the bot menu" );
+	self iprintln( "^2Bot Warfare: press [{+actionslot 2}] for the bot menu" );
 
 	if ( getdvarint( "bots_port_defaults" ) > 0 )
 		self iprintln( "^2Bot Warfare: your saved menu settings are in use" );
@@ -1722,6 +1741,7 @@ port_menu_open()
 	self port_menu_colors();
 	self port_menu_page( "main", self.bwm_main_sel );
 	self port_menu_count();
+	self port_menu_noswitch( true );
 	self setblurforplayer( 3, 0.1 );
 	self setclientdvar( "compassSize", "0.001" );
 }
@@ -1779,6 +1799,7 @@ port_menu_close()
 	else
 		self freezecontrols( 0 );
 
+	self port_menu_noswitch( false );
 	self setblurforplayer( 0, 0.1 );
 	self setclientdvar( "compassSize", "1" );
 }
@@ -1827,6 +1848,32 @@ port_menu_freeze( again )
 
 	self.bwm_frozen = freeze;
 	self freezecontrols( freeze );
+
+	// a spawn while the menu is open turns weapon switching back on: off again within half a second
+	if ( again )
+		self port_menu_noswitch( true );
+}
+
+// D-pad right is the killstreak button (the game's own action slot 4 switches to the killstreak weapon) and d-pad
+// left action slot 3; the menu uses both while it is open. freezecontrols holds the player on the ground only (not
+// in the air), so weapon switching is turned off while the menu is open, which keeps both buttons from changing
+// the weapon. On close it is turned back on only when the game's own code does not want it off (its counter
+// disabledweaponswitch, used by killstreaks and perks, and last stand, which turns it off directly).
+port_menu_noswitch( off )
+{
+	if ( off )
+	{
+		self disableweaponswitch();
+		return;
+	}
+
+	if ( isdefined( self.disabledweaponswitch ) && self.disabledweaponswitch > 0 )
+		return;
+
+	if ( isdefined( self.laststand ) )
+		return;
+
+	self enableweaponswitch();
 }
 
 port_menu_colors()
@@ -1878,6 +1925,10 @@ port_menu_page( page, sel )
 	}
 
 	self port_menu_values();
+
+	if ( sel >= level.bwm_ids[page].size )
+		sel = 0;
+
 	self.bwm_sel = -1;
 	self port_menu_move( sel );
 }
@@ -1897,16 +1948,18 @@ port_menu_move( sel )
 	self.bwm_bar.y = level.bwm_first + sel * level.bwm_row_h;
 }
 
-// Labels: sent only when they differ from what the row shows (only "Add N bots now" changes with a setting).
+// Labels: sent only when they differ from what the row shows (they change only with the page). A page with fewer
+// rows than the panel leaves the rest empty.
 port_menu_labels()
 {
+	n = level.bwm_ids[self.bwm_page].size;
+
 	for ( i = 0; i < level.bwm_rows; i++ )
 	{
-		id = level.bwm_ids[self.bwm_page][i];
-		text = level.bwm_labels[self.bwm_page][i];
+		text = "";
 
-		if ( id == "addnow" )
-			text = port_menu_addnow_label();
+		if ( i < n )
+			text = level.bwm_labels[self.bwm_page][i];
 
 		if ( !isdefined( self.bwm_ltxt[i] ) || self.bwm_ltxt[i] != text )
 		{
@@ -1916,22 +1969,25 @@ port_menu_labels()
 	}
 }
 
-port_menu_addnow_label()
-{
-	n = port_menu_addn();
-
-	if ( n == 1 )
-		return "Add 1 bot now";
-
-	return "Add " + n + " bots now";
-}
-
 // Values and greyed rows: a text is sent only when it differs from what the row shows; a row is recoloured only
 // when it becomes greyed or stops being greyed.
 port_menu_values()
 {
+	n = level.bwm_ids[self.bwm_page].size;
+
 	for ( i = 0; i < level.bwm_rows; i++ )
 	{
+		if ( i >= n )
+		{
+			if ( !isdefined( self.bwm_vtxt[i] ) || self.bwm_vtxt[i] != "" )
+			{
+				self.bwm_vtxt[i] = "";
+				self.bwm_value[i] settext( "" );
+			}
+
+			continue;
+		}
+
 		id = level.bwm_ids[self.bwm_page][i];
 		grey = port_menu_grey( id );
 
@@ -1983,7 +2039,7 @@ port_menu_kickrow()
 	if ( self.bwm_page != "main" )
 		return;
 
-	for ( i = 0; i < level.bwm_rows; i++ )
+	for ( i = 0; i < level.bwm_ids["main"].size; i++ )
 	{
 		if ( level.bwm_ids["main"][i] == "kickpick" )
 			self port_menu_kickvalue( i );
@@ -2005,7 +2061,8 @@ port_menu_kickbot()
 	return self.bwm_kick;
 }
 
-port_menu_kicknext()
+// The next bot (dir 1) or the one before (dir -1), wrapping; with none chosen yet, the first (or the last).
+port_menu_kicknext( dir )
 {
 	bots = maps\mp\bots\_bot_utility::getbotarray();
 
@@ -2017,17 +2074,23 @@ port_menu_kicknext()
 
 	next = 0;
 
+	if ( dir < 0 )
+		next = bots.size - 1;
+
 	for ( i = 0; i < bots.size; i++ )
 	{
 		if ( isdefined( self.bwm_kick ) && bots[i] == self.bwm_kick )
 		{
-			next = i + 1;
+			next = i + dir;
 			break;
 		}
 	}
 
 	if ( next >= bots.size )
 		next = 0;
+
+	if ( next < 0 )
+		next = bots.size - 1;
 
 	self.bwm_kick = bots[next];
 }
@@ -2058,7 +2121,45 @@ port_menu_onoff( dvar )
 	return "Off";
 }
 
+// The value a row shows; "< value >" on the rows d-pad left and right change.
 port_menu_value( id )
+{
+	text = self port_menu_value_text( id );
+
+	if ( port_menu_stepper( id ) )
+		return "< " + text + " >";
+
+	return text;
+}
+
+// The rows d-pad left and right change (Kick a bot too, but its value is drawn by port_menu_kickvalue).
+port_menu_stepper( id )
+{
+	switch ( id )
+	{
+		case "addn":
+		case "kickpick":
+		case "preset":
+		case "skill":
+		case "fill":
+		case "hvb":
+		case "theme":
+		case "team":
+		case "streaks":
+		case "obj":
+		case "camp":
+		case "nade":
+		case "good":
+		case "aware":
+		case "freeze":
+		case "names":
+			return true;
+	}
+
+	return false;
+}
+
+port_menu_value_text( id )
 {
 	switch ( id )
 	{
@@ -2116,7 +2217,6 @@ port_menu_grey( id )
 	switch ( id )
 	{
 		case "addn":
-		case "addnow":
 			return port_fill_nvn();
 		case "team":
 			return port_fill_nvn() || getdvarint( "bots_port_hvb" );
@@ -2272,10 +2372,130 @@ port_menu_full_line()
 	return "^3Lobby full (" + level.players.size + "/" + port_maxclients() + ")";
 }
 
+// A: on Add bots adds the N bots shown; on another row with a value steps to the next value (as d-pad right);
+// on the other rows runs the row.
 port_menu_choose()
 {
 	id = level.bwm_ids[self.bwm_page][self.bwm_sel];
 
+	if ( id == "addn" )
+		self port_menu_add();
+	else if ( port_menu_stepper( id ) )
+		self port_menu_step( id, 1 );
+	else
+	{
+		switch ( id )
+		{
+			case "kick":
+				bot = self port_menu_kickbot();
+
+				if ( !isdefined( bot ) )
+				{
+					self iprintln( "^3No bots to kick" );
+					break;
+				}
+
+				name = bot.name;
+				self port_menu_kicknext( 1 );
+
+				if ( isdefined( self.bwm_kick ) && self.bwm_kick == bot )
+					self.bwm_kick = undefined;
+
+				kick( bot getentitynumber(), "EXE_PLAYERKICKED" );
+
+				if ( port_fill_nvn() )
+					self iprintln( "^3Kicked " + name + "; Fill lobby " + port_fill_name( getdvarint( "bots_port_fill" ) ) + " brings in a new bot" );
+				else
+					self iprintln( "^2Kicked " + name );
+
+				break;
+			case "kickall":
+				n = maps\mp\bots\_bot_utility::getbotarray().size;
+
+				if ( n == 0 )
+				{
+					self iprintln( "^3No bots to remove" );
+					break;
+				}
+
+				if ( getdvarint( "bots_port_fill" ) )
+				{
+					self notify( "bwm_fill_later" );
+					port_fill_apply( 0 );
+					self iprintln( "^2Removing all bots; Fill lobby is now Off" );
+				}
+				else
+					self iprintln( "^2Removing all bots" );
+
+				self thread port_menu_kick( n );
+				break;
+			case "rebal":
+				self port_rebalance();
+				break;
+			case "more":
+				self port_menu_page( "more", 0 );
+				return;
+			case "save":
+				if ( port_save_defaults() )
+					self iprintln( "^2Saved: new matches and the next launch start with these settings" );
+				else
+					self iprintln( "^3Could not write scriptdata/bw_defaults.txt: settings kept for this launch only" );
+
+				break;
+		}
+	}
+
+	self port_menu_labels();
+	self port_menu_values();
+}
+
+port_menu_slots_line()
+{
+}
+
+// A on Add bots: N bots (bots_port_addn), or what fits in the free slots.
+port_menu_add()
+{
+	if ( port_fill_nvn() )
+	{
+		self iprintln( "^3Fill lobby " + port_fill_name( getdvarint( "bots_port_fill" ) ) + " sets the number of bots" );
+		return;
+	}
+
+	n = port_menu_addn();
+	room = port_free_slots();
+
+	if ( room <= 0 )
+	{
+		self iprintln( port_menu_full_line() );
+		return;
+	}
+
+	if ( n > room )
+	{
+		pending = getdvarint( "bots_manage_add" );
+		setdvar( "bots_manage_add", pending + room );
+
+		if ( pending > 0 )
+			self iprintln( "^3Room for " + room + " of " + n + " (" + pending + " more already on the way): adding " + room );
+		else
+			self iprintln( "^3Room for " + room + " of " + n + ": adding " + room );
+
+		return;
+	}
+
+	setdvar( "bots_manage_add", getdvarint( "bots_manage_add" ) + n );
+
+	if ( n == 1 )
+		self iprintln( "^2Adding a bot" );
+	else
+		self iprintln( "^2Adding " + n + " bots" );
+}
+
+// D-pad left (dir -1) or right (dir 1) on a row with a value: the previous or next value, wrapping. A on such a
+// row (other than Add bots) does the same as right. On a greyed row the same yellow line as A gave before.
+port_menu_step( id, dir )
+{
 	switch ( id )
 	{
 		case "addn":
@@ -2285,52 +2505,28 @@ port_menu_choose()
 				break;
 			}
 
-			// the next number that fits in the free slots, else 1
+			// the position of the current number (the first list entry not below it), then one step
 			n = port_menu_addn();
-			room = port_free_slots();
-			next = 1;
+			k = level.bwm_addn.size - 1;
 
 			for ( i = 0; i < level.bwm_addn.size; i++ )
 			{
-				if ( level.bwm_addn[i] > n && level.bwm_addn[i] <= room )
+				if ( level.bwm_addn[i] >= n )
 				{
-					next = level.bwm_addn[i];
+					k = i;
 					break;
 				}
 			}
 
-			setdvar( "bots_port_addn", next );
-			break;
-		case "addnow":
-			if ( port_fill_nvn() )
-			{
-				self iprintln( "^3Fill lobby " + port_fill_name( getdvarint( "bots_port_fill" ) ) + " sets the number of bots" );
-				break;
-			}
+			k = k + dir;
 
-			n = port_menu_addn();
-			room = port_free_slots();
+			if ( k >= level.bwm_addn.size )
+				k = 0;
 
-			if ( room <= 0 )
-			{
-				self iprintln( port_menu_full_line() );
-				break;
-			}
+			if ( k < 0 )
+				k = level.bwm_addn.size - 1;
 
-			if ( n > room )
-			{
-				setdvar( "bots_manage_add", getdvarint( "bots_manage_add" ) + room );
-				self iprintln( "^3Room for " + room + " of " + n + ": adding " + room );
-				break;
-			}
-
-			setdvar( "bots_manage_add", getdvarint( "bots_manage_add" ) + n );
-
-			if ( n == 1 )
-				self iprintln( "^2Adding a bot" );
-			else
-				self iprintln( "^2Adding " + n + " bots" );
-
+			setdvar( "bots_port_addn", level.bwm_addn[k] );
 			break;
 		case "kickpick":
 			if ( !maps\mp\bots\_bot_utility::getbotarray().size )
@@ -2339,76 +2535,75 @@ port_menu_choose()
 				break;
 			}
 
-			self port_menu_kicknext();
-			break;
-		case "kick":
-			bot = self port_menu_kickbot();
-
-			if ( !isdefined( bot ) )
-			{
-				self iprintln( "^3No bots to kick" );
-				break;
-			}
-
-			name = bot.name;
-			self port_menu_kicknext();
-
-			if ( isdefined( self.bwm_kick ) && self.bwm_kick == bot )
-				self.bwm_kick = undefined;
-
-			kick( bot getentitynumber(), "EXE_PLAYERKICKED" );
-
-			if ( port_fill_nvn() )
-				self iprintln( "^3Kicked " + name + "; Fill lobby " + port_fill_name( getdvarint( "bots_port_fill" ) ) + " brings in a new bot" );
-			else
-				self iprintln( "^2Kicked " + name );
-
-			break;
-		case "kickall":
-			n = maps\mp\bots\_bot_utility::getbotarray().size;
-
-			if ( n == 0 )
-			{
-				self iprintln( "^3No bots to remove" );
-				break;
-			}
-
-			if ( getdvarint( "bots_port_fill" ) )
-			{
-				self notify( "bwm_fill_later" );
-				port_fill_apply( 0 );
-				self iprintln( "^2Removing all bots; Fill lobby is now Off" );
-			}
-			else
-				self iprintln( "^2Removing all bots" );
-
-			self thread port_menu_kick( n );
+			self port_menu_kicknext( dir );
 			break;
 		case "preset":
+			// Casual, Normal, Sweaty; from Custom right gives Casual, left Sweaty
 			name = port_menu_preset_name();
 
-			if ( name == "Casual" )
-				self port_menu_preset_set( "Normal" );
-			else if ( name == "Normal" )
-				self port_menu_preset_set( "Sweaty" );
+			if ( dir > 0 )
+			{
+				if ( name == "Casual" )
+					self port_menu_preset_set( "Normal" );
+				else if ( name == "Normal" )
+					self port_menu_preset_set( "Sweaty" );
+				else
+					self port_menu_preset_set( "Casual" );
+			}
 			else
-				self port_menu_preset_set( "Casual" );
+			{
+				if ( name == "Sweaty" )
+					self port_menu_preset_set( "Normal" );
+				else if ( name == "Normal" )
+					self port_menu_preset_set( "Casual" );
+				else
+					self port_menu_preset_set( "Sweaty" );
+			}
 
 			break;
 		case "skill":
-			// Mixed, Easy, Normal, Hard, Expert, Mixed
+			// Mixed (0), Easy (2), Normal (4), Hard (6), Expert (7); 1, 3, 5 count as 2, 4, 6; Custom (8) and
+			// Random (9) count as after Expert
 			skill = getdvarint( "bots_skill" );
+			k = 4;
 
-			if ( skill == 0 )
-				skill = 2;
+			if ( skill <= 0 )
+				k = 0;
 			else if ( skill <= 2 )
-				skill = 4;
+				k = 1;
 			else if ( skill <= 4 )
-				skill = 6;
+				k = 2;
 			else if ( skill <= 6 )
-				skill = 7;
-			else
-				skill = 0;
+				k = 3;
+			else if ( skill >= 8 && dir < 0 )
+				k = 5;
+
+			k = k + dir;
+
+			if ( k > 4 )
+				k = 0;
+
+			if ( k < 0 )
+				k = 4;
+
+			switch ( k )
+			{
+				case 0:
+					skill = 0;
+					break;
+				case 1:
+					skill = 2;
+					break;
+				case 2:
+					skill = 4;
+					break;
+				case 3:
+					skill = 6;
+					break;
+				default:
+					skill = 7;
+					break;
+			}
 
 			setdvar( "bots_skill", skill );
 
@@ -2417,10 +2612,13 @@ port_menu_choose()
 
 			break;
 		case "fill":
-			f = getdvarint( "bots_port_fill" ) + 1;
+			f = getdvarint( "bots_port_fill" ) + dir;
 
 			if ( f > 5 )
 				f = 0;
+
+			if ( f < 0 )
+				f = 5;
 
 			// The row shows the new value at once; the fill itself is applied 1 s after the last press, so stepping
 			// from 8 to Off through 6v6 and 9v9 does not start adding bots on the way.
@@ -2464,17 +2662,14 @@ port_menu_choose()
 			}
 
 			break;
-		case "rebal":
-			self port_rebalance();
-			break;
-		case "more":
-			self port_menu_page( "more", 0 );
-			return;
 		case "theme":
-			t = self.bwm_theme + 1;
+			t = self.bwm_theme + dir;
 
 			if ( t >= level.bwm_pal.size )
 				t = 0;
+
+			if ( t < 0 )
+				t = level.bwm_pal.size - 1;
 
 			self.bwm_theme = t;
 			setdvar( "bots_menu_theme", t );
@@ -2493,14 +2688,27 @@ port_menu_choose()
 				break;
 			}
 
+			// Auto, Allies, Axis; from another value (custom) right gives Auto, left Axis
 			team = getdvar( "bots_team" );
 
-			if ( team == "autoassign" )
-				setdvar( "bots_team", "allies" );
-			else if ( team == "allies" )
-				setdvar( "bots_team", "axis" );
+			if ( dir > 0 )
+			{
+				if ( team == "autoassign" )
+					setdvar( "bots_team", "allies" );
+				else if ( team == "allies" )
+					setdvar( "bots_team", "axis" );
+				else
+					setdvar( "bots_team", "autoassign" );
+			}
 			else
-				setdvar( "bots_team", "autoassign" );
+			{
+				if ( team == "axis" )
+					setdvar( "bots_team", "allies" );
+				else if ( team == "allies" )
+					setdvar( "bots_team", "autoassign" );
+				else
+					setdvar( "bots_team", "axis" );
+			}
 
 			break;
 		case "streaks":
@@ -2519,10 +2727,14 @@ port_menu_choose()
 			port_menu_toggle( "bots_loadout_reasonable" );
 			break;
 		case "aware":
-			q = getdvarint( "bots_main_awareness_quality" ) + 1;
+			// Fastest (0) to Slowest (4)
+			q = getdvarint( "bots_main_awareness_quality" ) + dir;
 
 			if ( q > 4 )
 				q = 0;
+
+			if ( q < 0 )
+				q = 4;
 
 			setdvar( "bots_main_awareness_quality", q );
 			maps\mp\bots\_bot::updatetargetupdateinterval();
@@ -2546,17 +2758,7 @@ port_menu_choose()
 				self iprintln( "^2Plain names (Bot 1, Bot 2, ...) and no clan tags for bots that join from now on" );
 
 			break;
-		case "save":
-			if ( port_save_defaults() )
-				self iprintln( "^2Saved: new matches and the next launch start with these settings" );
-			else
-				self iprintln( "^3Could not write scriptdata/bw_defaults.txt: settings kept for this launch only" );
-
-			break;
 	}
-
-	self port_menu_labels();
-	self port_menu_values();
 }
 
 // Bot Warfare's "kick": random bots, a quarter of a second apart.

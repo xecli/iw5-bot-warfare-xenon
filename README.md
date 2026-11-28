@@ -53,52 +53,41 @@ Host only, in a match:
 |---|---|
 | D-pad down | open the menu; on `More settings`: back to the first page; on the first page: close |
 | LT / RT | previous / next row (the list wraps round) |
-| A | run the row, or step its value to the next one |
+| D-pad left / right | previous / next value of the row (wrapping; On/Off rows switch either way); only while the menu is open |
+| A | choose: run the row, or step its value to the next one (as d-pad right); on `Add bots` add the N bots shown |
 
-The bottom line of the menu shows these buttons. While the menu is open the player stands still on the ground.
+D-pad up is not used. The bottom line of the panel shows these buttons. Rows that d-pad left/right change show
+their value as `< value >` (not `Kick a bot`, whose value is the bot's name). While the menu is open weapon
+switching is off, so d-pad right does not pull out a killstreak and d-pad left does not change the weapon. While the menu is open the player stands still on the ground
+(as with Bot Warfare's menu; in the air he is not held). The buttons keep their game function otherwise (d-pad down
+also uses its action slot: on the console the game's own killstreak code shuffles the killstreak selection down on
+it, as with Bot Warfare's own menu). The rows (2.4.1-XenonSE, see Changes):
 
-## Menu
-
-Title bar: `Bot Warfare`, the version, and the number of bots. A row is shown dim while another setting decides it.
-Feed lines are green when something was done and yellow when it was refused or needs attention.
-
-| Page | Row | A does |
+| Page | Row | D-pad left / right; A does |
 |---|---|---|
-| Bot Warfare | `Add bots: N` | next of 1, 2, 3, 4, 5, 6, 8, 10, 12, 17 that fits in the free slots |
-| | `Add N bots now` | adds N bots; `Lobby full (18/18)` (the real numbers) when none fits, `Room for 3 of 5: adding 3` when only part fits |
-| | `Kick a bot: <name>` | shows the next bot |
+| Bot Warfare | `Add bots < N >` | left/right: N from 1 to 17; A: adds N bots (what fits; `Lobby full (n/max)` when none fits) |
+| | `Kick a bot: <name>` | left/right: the previous / next bot; A: the next bot |
 | | `Confirm kick` | kicks the bot shown |
-| | `Remove all bots` | kicks every bot and turns `Fill lobby` off |
-| | `Preset` | Casual, Normal, Sweaty: difficulty, camping, grenades and reaction speed in one press |
-| | `Difficulty` | Mixed (each bot its own), Easy, Normal, Hard, Expert |
+| | `Remove all bots` | kicks every bot; turns `Fill lobby` off |
+| | `Preset` | Casual, Normal, Sweaty |
+| | `Difficulty` | Mixed, Easy, Normal, Hard, Expert |
 | | `Fill lobby` | Off, 4, 6, 8, 6v6, 9v9 |
-| | `Humans vs bots` | every human on the host's team, every bot on the other (team modes) |
-| | `Rebalance teams now` | moves bots from the bigger team until the teams differ by at most one |
+| | `Humans vs bots` | On / Off (team modes) |
+| | `Rebalance teams now` | moves bots until the teams are even (team modes) |
 | | `More settings` | second page |
-| More settings | `Bot team` | Auto, Allies, Axis |
+| More settings | `Bot team` | Auto, Allies, Axis (greyed with 6v6, 9v9 or humans vs bots) |
 | | `Killstreaks`, `Objectives`, `Camping`, `Grenades`, `Good classes only` | On / Off |
-| | `Reaction speed` | Fastest, Fast, Normal, Slow, Slowest (how often bots look for targets; slower is cheaper for the server) |
-| | `Freeze bots` | holds every bot still, for tests and screenshots |
-| | `Names and clan tags` | Off: `Bot 1`, `Bot 2`, ... without a tag (for bots that join afterwards) |
-| | `Theme` | Dark (default), CodXe (green), Blue, Contrast |
-| | `Save as default` | keeps the settings for new matches and the next launch |
+| | `Reaction speed` | Fastest, Fast, Normal, Slow, Slowest |
+| | `Freeze bots` | On / Off |
+| | `Names and clan tags` | On / Off (for bots that join afterwards) |
+| | `Theme` | Dark, CodXe, Blue, Contrast |
+| | `Save as default` | writes `scriptdata\bw_defaults.txt` |
 
-Presets: Casual is Easy, no camping, no grenades, slow reactions; Normal is Normal with camping, grenades and normal
-reactions; Sweaty is Expert with camping, grenades and fast reactions. The row shows `Custom` when the settings
-match none.
+On the value rows (`Preset` to `Theme`) d-pad right and A give the next value in the order shown, d-pad left the
+one before. D-pad down goes back from `More settings`. The `rx_menu` port uses d-pad up and left, X and B, but
+only while its own menu is open, and Bot Warfare uses d-pad left/right only while its menu is open, so the two
+do not clash.
 
-Fill lobby: 4, 6 and 8 add bots until there are that many players, everyone counted. 6v6 (12 players) and 9v9 (18)
-keep the number: bots join or leave as players come and go, and the teams stay even (Bot Warfare moves a bot when
-one team has two more players). While 6v6 or 9v9 is on, `Bot team` stays on Auto, and the add rows and `Humans vs
-bots` are dim and refuse. In free-for-all 6v6 and 9v9 are simply 12 and 18 players. The row's value changes at once;
-the setting is applied a second after the last press, so stepping through 6v6 and 9v9 adds no bots on the way.
-
-Save as default writes `scriptdata\bw_defaults.txt` with CodXe's `openfile`: difficulty, camping, grenades, reaction
-speed, fill lobby, the add count, humans vs bots, bot team, killstreaks, objectives, good classes, names and theme
-(not Freeze bots). The first map of each launch reads it back (only these settings, only values in range) and the
-host sees `your saved menu settings are in use`. The file goes into the mod folder that already has it, else into
-the active mod's folder. It is not part of the package, so updating the mod keeps it. Within a launch the settings
-carry over from match to match anyway.
 
 ## Dvars
 
@@ -108,7 +97,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 |---|---|---|
 | `bots_port_menu` | 1 | 1 the XenonSE menu, 0 Bot Warfare's own (read at map start) |
 | `bots_menu_theme` | 0 | 0 Dark, 1 CodXe, 2 Blue, 3 Contrast |
-| `bots_port_addn` | 1 | the number `Add N bots now` adds |
+| `bots_port_addn` | 1 | the number `Add bots` adds (1-17) |
 | `bots_port_fill` | 0 | Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9 (the menu applies it to Bot Warfare's `bots_manage_fill`, `bots_manage_fill_mode`, `bots_manage_fill_kick`, `bots_team` and `bots_team_force`) |
 | `bots_port_hvb` | 0 | 1 humans vs bots |
 | `bots_port_freeze` | 0 | 1 bots held still |
@@ -191,5 +180,7 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
   rebalance, freeze, kick a chosen bot, names and clan tags on or off, save as default, `Lobby full` instead of a
   false "Adding" line, coloured feed lines); 300 gamertag-style names and clan tags; ranks, prestige, titles and
   emblems like real players'; start-up from one CodXe entry script with Bot Warfare's scripts in `mod.ff`; no
-  vector constants; less script work per bot with CodXe's native bot helpers; feed line for maps without waypoints.
+  vector constants; less script work per bot with CodXe's native bot helpers; feed line for maps without waypoints;
+  d-pad left/right change values, `Add bots` picks 1 to 17 in one row, no killstreak from d-pad right while the
+  menu is open.
 - **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CodXe.
