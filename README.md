@@ -12,12 +12,14 @@
   <a href="#requirements"><img src="https://img.shields.io/badge/platform-Xbox%20360%20%7C%20MW3%20TU24-107C10" alt="Platform: Xbox 360, MW3 TU24"></a>
   <a href="https://github.com/xecli/codxe"><img src="https://img.shields.io/badge/requires-CoD%20Xe%20IW5%20v0.1.0--beta.1-8A2BE2" alt="Requires CoD Xe IW5 v0.1.0-beta.1"></a>
   <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20use%20with%20credit-lightgrey" alt="Licence: free use with credit"></a>
+  <a href="https://www.patreon.com/c/XeCLI"><img src="https://img.shields.io/badge/Patreon-Support-F96854?logo=patreon&logoColor=white" alt="Support on Patreon"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><b>Download</b></a> ·
   <a href="#documentation"><b>Documentation</b></a> ·
   <a href="#reporting-problems"><b>Report a problem</b></a> ·
+  <a href="#support"><b>Support</b></a> ·
   <a href="#credits-and-upstream"><b>Credits</b></a>
   <br>
   <sub>Release: Bot Warfare 2.4.1-XenonSE for CodXe IW5 v0.1.0-beta.1 (Modern Warfare 3, Xbox 360, TU24)</sub>
@@ -37,6 +39,8 @@ CodXe IW5 who want to play against or alongside bots.
     <td align="center" width="33%"><a href="docs/images/scoreboard.jpg"><img src="docs/images/scoreboard.jpg" width="280" alt="Free-for-all scoreboard with 18 players, bots with clan tags, ranks and emblems"></a><br><sub>A full lobby: names, clan tags, ranks and emblems</sub></td>
   </tr>
 </table>
+
+> **Support the project** — 2.4.1-XenonSE is built and tested on real hardware by one developer. If it's useful to you, please consider supporting the work on [Patreon](https://www.patreon.com/c/XeCLI).
 
 ## Requirements
 
@@ -306,6 +310,10 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
 - **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CodXe.
 
 </details>
+
+## Support
+
+2.4.1-XenonSE is free. If you would like to support its further development and testing on real consoles, you can do so on [Patreon](https://www.patreon.com/c/XeCLI). Bug reports help too: see [Reporting problems](#reporting-problems).
 
 ## Credits and upstream
 
