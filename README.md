@@ -57,7 +57,7 @@ Host only, in a match:
 | A | choose: run the row, or step its value to the next one (as d-pad right); on `Add bots` add the N bots shown |
 
 D-pad up is not used. The bottom line of the panel shows these buttons. Rows that d-pad left/right change show
-their value as `< value >` (not `Kick a bot`, whose value is the bot's name). While the menu is open weapon
+their value as `< value >` (`Kick a bot` too: `< name >`, or `None` with no bots). While the menu is open weapon
 switching is off, so d-pad right does not pull out a killstreak and d-pad left does not change the weapon. While the menu is open the player stands still on the ground
 (as with Bot Warfare's menu; in the air he is not held). The buttons keep their game function otherwise (d-pad down
 also uses its action slot: on the console the game's own killstreak code shuffles the killstreak selection down on
@@ -66,7 +66,7 @@ it, as with Bot Warfare's own menu). The rows (2.4.1-XenonSE, see Changes):
 | Page | Row | D-pad left / right; A does |
 |---|---|---|
 | Bot Warfare | `Add bots < N >` | left/right: N from 1 to 17; A: adds N bots (what fits; `Lobby full (n/max)` when none fits) |
-| | `Kick a bot: <name>` | left/right: the previous / next bot; A: the next bot |
+| | `Kick a bot < name >` | left/right: the previous / next bot; A: the next bot |
 | | `Confirm kick` | kicks the bot shown |
 | | `Remove all bots` | kicks every bot; turns `Fill lobby` off |
 | | `Preset` | Casual, Normal, Sweaty |
@@ -183,5 +183,5 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
   emblems like real players'; start-up from one CodXe entry script with Bot Warfare's scripts in `mod.ff`; no
   vector constants; less script work per bot with CodXe's native bot helpers; feed line for maps without waypoints;
   d-pad left/right change values, `Add bots` picks 1 to 17 in one row, no killstreak from d-pad right while the
-  menu is open.
+  menu is open; `Kick a bot` shows `< name >` like the other value rows.
 - **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CodXe.

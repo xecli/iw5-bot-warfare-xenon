@@ -1404,8 +1404,8 @@ port_lookat_script( var_0, var_1, var_2, var_3 )
 // the previous value, right the next; A on a value row steps to the next value too, except on Add bots, where A
 // adds the N bots shown). A panel at the right edge of the screen: a title bar ("Bot Warfare", the version in
 // small dim text after it, the bot count on the right), up to eleven rows of a label and a value, a highlight bar
-// and a line with the buttons. Rows that d-pad left and right change show their value as "< value >" (except
-// Kick a bot, whose value is the bot's own name, see port_menu_kickvalue). Two pages:
+// and a line with the buttons. Rows that d-pad left and right change show their value as "< value >" (Kick a
+// bot's value is the bot's own name, with arrows of their own, see port_menu_kickvalue). Two pages:
 //   Bot Warfare:   Add bots (N), Kick a bot (name), Confirm kick, Remove all bots, Preset, Difficulty,
 //                  Fill lobby, Humans vs bots, Rebalance teams now, More settings (ten rows; the eleventh is empty)
 //   More settings: Bot team, Killstreaks, Objectives, Camping, Grenades, Good classes only, Reaction speed,
@@ -1415,7 +1415,7 @@ port_lookat_script( var_0, var_1, var_2, var_3 )
 // The settings are Bot Warfare's dvars (and a few of the port's, bots_port_*); the rest of Bot Warfare's dvars stay
 // available. Four colour themes (dvar bots_menu_theme, the Theme row cycles them). A row is greyed while another
 // setting decides it (Bot team while Fill lobby is 6v6 or 9v9, or while Humans vs bots is on).
-// HUD work is kept small, as in the rx_menu port: 29 elements while open and none while closed; moving the cursor
+// HUD work is kept small, as in the rx_menu port: 31 elements while open and none while closed; moving the cursor
 // moves the highlight bar and changes two rows' colours and sends no text; a row's text is sent only when it
 // differs from what the row shows; the bot count and the bot to kick are looked at twice a second and sent when
 // they change. The buttons only leave a note (port_menu_key); everything that touches the HUD runs in the menu's own
@@ -1523,6 +1523,18 @@ port_menu_level()
 	// The title is right-aligned at bwm_title_x and the version starts just after it, so the two never overlap
 	// whatever the font's real width; "Bot Warfare" at 1.4 is about 95 units wide.
 	level.bwm_title_x = level.bwm_left + 98;
+	// Kick a bot: the name (drawn by the game with setplayernamestring) gets "<" and ">" of its own, two static
+	// text elements. ">" ends where the other values end; the name ends bwm_kick_gap before it; "<" is placed
+	// from the name's length (bwm_kick_cw units a character at 1.3, an estimate: the HUD cannot measure a name).
+	level.bwm_kick_gap = 10;
+	level.bwm_kick_cw = 7;
+	level.bwm_kick_row = -1;
+
+	for ( i = 0; i < level.bwm_ids["main"].size; i++ )
+	{
+		if ( level.bwm_ids["main"][i] == "kickpick" )
+			level.bwm_kick_row = i;
+	}
 }
 
 port_menu_row( page, label, id )
@@ -1719,7 +1731,7 @@ port_menu_open()
 	self.bwm_label = [];
 	self.bwm_value = [];
 
-	// 7 elements and 2 per row: 29
+	// 7 elements and 2 per row: 29 (and the 2 arrows of Kick a bot below: 31)
 	self.bwm_bg = self port_menu_rect( level.bwm_right, level.bwm_top, level.bwm_w, level.bwm_h, "top", 1 );
 	self.bwm_head = self port_menu_rect( level.bwm_right, level.bwm_top, level.bwm_w, level.bwm_head_h, "top", 2 );
 	self.bwm_bar = self port_menu_rect( level.bwm_right - 4, level.bwm_first, level.bwm_w - 8, level.bwm_row_h, "middle", 3 );
@@ -1735,6 +1747,15 @@ port_menu_open()
 		self.bwm_value[i] = self port_menu_text( "right", level.bwm_vright, y, 1.3, "default" );
 		self.bwm_grey[i] = false;
 	}
+
+	// 2 more: the arrows of Kick a bot (31 in all), their text sent once here, shown only while a bot is chosen
+	y = level.bwm_first + level.bwm_kick_row * level.bwm_row_h;
+	self.bwm_kl = self port_menu_text( "right", level.bwm_vright, y, 1.3, "default" );
+	self.bwm_kr = self port_menu_text( "right", level.bwm_vright, y, 1.3, "default" );
+	self.bwm_kl.alpha = 0;
+	self.bwm_kr.alpha = 0;
+	self.bwm_kl settext( "<" );
+	self.bwm_kr settext( ">" );
 
 	self.bwm_title settext( "Bot Warfare" );
 	self.bwm_ver settext( level.bwm_version );
@@ -1783,6 +1804,14 @@ port_menu_close()
 	if ( isdefined( self.bwm_hint ) )
 		self.bwm_hint destroy();
 
+	if ( isdefined( self.bwm_kl ) )
+		self.bwm_kl destroy();
+
+	if ( isdefined( self.bwm_kr ) )
+		self.bwm_kr destroy();
+
+	self.bwm_kl = undefined;
+	self.bwm_kr = undefined;
 	self.bwm_label = undefined;
 	self.bwm_value = undefined;
 	self.bwm_bg = undefined;
@@ -1911,6 +1940,13 @@ port_menu_rowcolor( i )
 		self.bwm_label[i].color = p["text"];
 		self.bwm_value[i].color = p["value"];
 	}
+
+	// the arrows of Kick a bot take the colour of its value
+	if ( i == level.bwm_kick_row && isdefined( self.bwm_kl ) )
+	{
+		self.bwm_kl.color = self.bwm_value[i].color;
+		self.bwm_kr.color = self.bwm_value[i].color;
+	}
 }
 
 port_menu_page( page, sel )
@@ -2009,18 +2045,26 @@ port_menu_values()
 		{
 			self.bwm_vtxt[i] = text;
 			self.bwm_value[i] settext( text );
+			// Kick a bot moves its name element left of its ">"; the other rows end at the usual place
+			self.bwm_value[i].x = level.bwm_vright;
 		}
 	}
+
+	// the second page has no Kick a bot: its arrows are hidden
+	if ( self.bwm_page != "main" )
+		self port_menu_kickarrows( undefined );
 }
 
-// The bot to kick is shown with setplayernamestring (the player's own name, no new string for the HUD).
+// The bot to kick is shown with setplayernamestring (the player's own name, no new string for the HUD), between
+// "<" and ">" of their own (port_menu_kickarrows); with no bot, "None" and no arrows. The name's length is part of
+// the key, so a bot renamed while chosen moves the "<" too.
 port_menu_kickvalue( i )
 {
 	bot = self port_menu_kickbot();
 	key = "-";
 
 	if ( isdefined( bot ) )
-		key = "#" + bot getentitynumber();
+		key = "#" + bot getentitynumber() + ":" + bot.name.size;
 
 	if ( isdefined( self.bwm_vtxt[i] ) && self.bwm_vtxt[i] == key )
 		return;
@@ -2028,9 +2072,36 @@ port_menu_kickvalue( i )
 	self.bwm_vtxt[i] = key;
 
 	if ( isdefined( bot ) )
+	{
+		self.bwm_value[i].x = level.bwm_vright - level.bwm_kick_gap;
 		self.bwm_value[i] setplayernamestring( bot );
+	}
 	else
+	{
+		self.bwm_value[i].x = level.bwm_vright;
 		self.bwm_value[i] settext( "None" );
+	}
+
+	self port_menu_kickarrows( bot );
+}
+
+// Shows the arrows of Kick a bot around the bot's name, or hides them (bot undefined). Moves and alpha only; their
+// text was sent when the menu opened.
+port_menu_kickarrows( bot )
+{
+	if ( !isdefined( self.bwm_kl ) )
+		return;
+
+	if ( !isdefined( bot ) )
+	{
+		self.bwm_kl.alpha = 0;
+		self.bwm_kr.alpha = 0;
+		return;
+	}
+
+	self.bwm_kl.x = level.bwm_vright - level.bwm_kick_gap - bot.name.size * level.bwm_kick_cw - 4;
+	self.bwm_kl.alpha = 1;
+	self.bwm_kr.alpha = 1;
 }
 
 // Twice a second while open: the bot to kick may have left.
