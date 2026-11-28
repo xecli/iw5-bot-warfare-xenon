@@ -129,6 +129,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 | `bots_port_fill` | 0 | Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9 (the menu applies it to Bot Warfare's `bots_manage_fill`, `bots_manage_fill_mode`, `bots_manage_fill_kick`, `bots_team` and `bots_team_force`) |
 | `bots_port_hvb` | 0 | 1 humans vs bots |
 | `bots_port_freeze` | 0 | 1 bots held still |
+| `bots_port_kick_rx`, `bots_port_kick_gap`, `bots_port_kick_pad`, `bots_port_kick_cw` | unset: 0, 12, 6, 6 | layout of `< name >` on `Kick a bot`, in 640 x 480 units, read when the menu opens: `>` ends `rx` right of where the values end, the name ends `gap` left of that, `<` ends `pad` before the name's estimated start (`cw` units a character) |
 | `bots_port_names` | 1 | 1 names from `botnames.txt` and clan tags; 0 plain names, no tags |
 | `bots_port_identity` | 1 | 1 ranks, prestige, titles and emblems spread like a real lobby's; 0 Bot Warfare's |
 | `bots_port_perf` | 2 | 0 Bot Warfare as shipped; 1 the target thread spread over the server frames; 2 and the cheap checks first; 3 test level (`bots_port_perf_mask`). Read at map start |

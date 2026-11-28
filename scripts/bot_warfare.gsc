@@ -1524,10 +1524,15 @@ port_menu_level()
 	// whatever the font's real width; "Bot Warfare" at 1.4 is about 95 units wide.
 	level.bwm_title_x = level.bwm_left + 98;
 	// Kick a bot: the name (drawn by the game with setplayernamestring) gets "<" and ">" of its own, two static
-	// text elements. ">" ends where the other values end; the name ends bwm_kick_gap before it; "<" is placed
-	// from the name's length (bwm_kick_cw units a character at 1.3, an estimate: the HUD cannot measure a name).
-	level.bwm_kick_gap = 10;
-	level.bwm_kick_cw = 7;
+	// text elements. ">" ends where the other values end; the name ends bwm_kick_gap before it; "<" ends
+	// bwm_kick_pad before the name's estimated start (bwm_kick_cw units a character at 1.3: the HUD cannot measure a
+	// name). bwm_kick_rx moves all three right (or left, below 0) from where the values end. Tunable on the console
+	// without a rebuild: dvars bots_port_kick_rx, bots_port_kick_gap, bots_port_kick_pad and bots_port_kick_cw, read
+	// when the menu opens (port_menu_kicklayout).
+	level.bwm_kick_rx = 0;
+	level.bwm_kick_gap = 12;
+	level.bwm_kick_pad = 6;
+	level.bwm_kick_cw = 6;
 	level.bwm_kick_row = -1;
 
 	for ( i = 0; i < level.bwm_ids["main"].size; i++ )
@@ -1748,10 +1753,18 @@ port_menu_open()
 		self.bwm_grey[i] = false;
 	}
 
-	// 2 more: the arrows of Kick a bot (31 in all), their text sent once here, shown only while a bot is chosen
+	// 2 more: the arrows of Kick a bot (31 in all), their text sent once here, shown only while a bot is chosen.
+	// Not archived: a player's snapshot carries at most 31 archived HUD elements and the game's own share them, so
+	// with 31 archived the last one made (">") was not drawn on the console. Non-archived elements go in the
+	// snapshot's other list (they are only left out of the killcam). Sort 11: over the name (10).
+	port_menu_kicklayout();
 	y = level.bwm_first + level.bwm_kick_row * level.bwm_row_h;
 	self.bwm_kl = self port_menu_text( "right", level.bwm_vright, y, 1.3, "default" );
 	self.bwm_kr = self port_menu_text( "right", level.bwm_vright, y, 1.3, "default" );
+	self.bwm_kl.archived = false;
+	self.bwm_kr.archived = false;
+	self.bwm_kl.sort = 11;
+	self.bwm_kr.sort = 11;
 	self.bwm_kl.alpha = 0;
 	self.bwm_kr.alpha = 0;
 	self.bwm_kl settext( "<" );
@@ -2073,8 +2086,10 @@ port_menu_kickvalue( i )
 
 	if ( isdefined( bot ) )
 	{
-		self.bwm_value[i].x = level.bwm_vright - level.bwm_kick_gap;
+		// x set before and after: the name type must not keep the row's usual x
+		self.bwm_value[i].x = level.bwm_vright + level.bwm_kick_rx - level.bwm_kick_gap;
 		self.bwm_value[i] setplayernamestring( bot );
+		self.bwm_value[i].x = level.bwm_vright + level.bwm_kick_rx - level.bwm_kick_gap;
 	}
 	else
 	{
@@ -2083,6 +2098,22 @@ port_menu_kickvalue( i )
 	}
 
 	self port_menu_kickarrows( bot );
+}
+
+// The arrows' layout: the defaults from port_menu_level, or the dvars when they are set (640 x 480 units).
+port_menu_kicklayout()
+{
+	if ( getdvar( "bots_port_kick_rx" ) != "" )
+		level.bwm_kick_rx = getdvarfloat( "bots_port_kick_rx" );
+
+	if ( getdvar( "bots_port_kick_gap" ) != "" )
+		level.bwm_kick_gap = getdvarfloat( "bots_port_kick_gap" );
+
+	if ( getdvar( "bots_port_kick_pad" ) != "" )
+		level.bwm_kick_pad = getdvarfloat( "bots_port_kick_pad" );
+
+	if ( getdvar( "bots_port_kick_cw" ) != "" )
+		level.bwm_kick_cw = getdvarfloat( "bots_port_kick_cw" );
 }
 
 // Shows the arrows of Kick a bot around the bot's name, or hides them (bot undefined). Moves and alpha only; their
@@ -2099,7 +2130,8 @@ port_menu_kickarrows( bot )
 		return;
 	}
 
-	self.bwm_kl.x = level.bwm_vright - level.bwm_kick_gap - bot.name.size * level.bwm_kick_cw - 4;
+	self.bwm_kr.x = level.bwm_vright + level.bwm_kick_rx;
+	self.bwm_kl.x = level.bwm_vright + level.bwm_kick_rx - level.bwm_kick_gap - bot.name.size * level.bwm_kick_cw - level.bwm_kick_pad;
 	self.bwm_kl.alpha = 1;
 	self.bwm_kr.alpha = 1;
 }
