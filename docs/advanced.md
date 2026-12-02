@@ -2,17 +2,6 @@
 
 Settings most hosts never need. The other dvars are in the [README](../README.md#dvars).
 
-## `Kick a bot` layout
-
-How `< name >` is placed on the `Kick a bot` row, in 640 x 480 units. Read when the menu opens.
-
-| Dvar | Default (unset) | Meaning |
-|---|---|---|
-| `bots_port_kick_rx` | 0 | `>` ends this far right of where the values end |
-| `bots_port_kick_gap` | 12 | the name ends this far left of that |
-| `bots_port_kick_pad` | 6 | `<` ends this far before the name's estimated start |
-| `bots_port_kick_cw` | 6 | the width of one character, for that estimate |
-
 ## `bots_port_opt` bits
 
 With `bots_port_perf` 1 or more, each bit of `bots_port_opt` turns one performance change on. The default, 223, is

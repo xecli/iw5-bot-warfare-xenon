@@ -198,7 +198,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 
 </details>
 
-The `Kick a bot` layout dvars and the `bots_port_opt` bits are in [docs/advanced.md](docs/advanced.md).
+The `bots_port_opt` bits are in [docs/advanced.md](docs/advanced.md).
 
 ## Fixes
 
@@ -233,6 +233,14 @@ and maps without waypoints.
   and bots that spawned together all traced in the same frame. Each is throttled, spread or done by CodXe IW5 (see
   `bots_port_perf` and `bots_port_opt`); the bots' decisions stay Bot Warfare's.
 - **No sign on the console when a map has no waypoints.** A yellow feed line, three times.
+- **`Confirm kick` seemed to do nothing; `Kick a bot` showed `None` with bots in the match** (System Link, console;
+  2.4.1-XenonSE before release). Cause: the row drew the bot's name with `setplayernamestring` on the same text
+  element that showed `None` with `settext`; on the console it kept `None` (or stayed blank), so the host could
+  not see or pick the bot. With `Fill lobby` 4, 6 or 8 Bot Warfare's fill also brought a new bot in about a second
+  after the kick while the feed said only `Kicked <name>`, so the count did not drop. Fix: the row shows
+  `< name >` as plain text like the other rows; `Confirm kick` checks half a second later that the bot has left,
+  kicks it again if not and says `Could not kick <name>` if it is still there; with a fill number set it says the
+  fill brings in a new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE.
 
 </details>
 
@@ -241,7 +249,7 @@ and maps without waypoints.
 | Document | Contents |
 |---|---|
 | This README | Install, features, [controls](#controls), [menu rows](#menu-rows), [dvars](#dvars), [fixes](#fixes), [changelog](#changelog) |
-| [docs/advanced.md](docs/advanced.md) | The `Kick a bot` layout dvars and the `bots_port_opt` performance bits |
+| [docs/advanced.md](docs/advanced.md) | The `bots_port_opt` performance bits |
 | [README.bot-warfare.md](README.bot-warfare.md) | The original Bot Warfare README as in 2.4.1-xenon: the full list of `bots_*` dvars and the waypoint editor |
 | [CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v0.1.0-beta.1/docs/iw5.md) | Mod folders, base mods, bot functions and the material planner |
 

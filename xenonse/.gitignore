@@ -1,3 +1,4 @@
 # The top-level .gitignore leaves out *.gscbin (PC build outputs); here they are the compiled scripts of 2.4.1-xenon.
 !*.gscbin
 out/
+_aside/
