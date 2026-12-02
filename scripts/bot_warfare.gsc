@@ -2014,7 +2014,7 @@ port_menu_values()
 }
 
 // The bot to kick as "< name >" like the other value rows (the name as the server has it, without the clan tag), or
-// "None" with no bots. Sent only when it changes. Until BW-21 the name was drawn with setplayernamestring on the
+// "None" with no bots. Sent only when it changes. Earlier versions drew the name with setplayernamestring on the
 // element that showed "None" with settext (one element switched between two kinds of text); a console video showed
 // "None" with bots in the match. Plain text, one kind, as every other row.
 port_menu_kickvalue( i )
@@ -2753,7 +2753,7 @@ port_menu_step( id, dir )
 	}
 }
 
-// Confirm kick (BW-21): kicks the bot shown and looks half a second later whether it has left. A bot still in the
+// Confirm kick: kicks the bot shown and looks half a second later whether it has left. A bot still in the
 // match is kicked again with the one-argument form Bot Warfare uses at the end of a match; if it is still there a
 // second later the feed says so in yellow instead of "Kicked". With a Fill lobby number that the kick takes the
 // lobby under, Bot Warfare's fill brings in a new bot about a second later and the count does not drop: the line
