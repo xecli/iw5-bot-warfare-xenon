@@ -234,10 +234,11 @@ and maps without waypoints.
   `bots_port_perf` and `bots_port_opt`); the bots' decisions stay Bot Warfare's.
 - **No sign on the console when a map has no waypoints.** A yellow feed line, three times.
 - **`Confirm kick` seemed to do nothing; `Kick a bot` showed `None` with bots in the match** (System Link, console;
-  2.4.1-XenonSE before release). Cause: the row drew the bot's name with `setplayernamestring` on the same text
-  element that showed `None` with `settext`; on the console it kept `None` (or stayed blank), so the host could
-  not see or pick the bot. With `Fill lobby` 4, 6 or 8 Bot Warfare's fill also brought a new bot in about a second
-  after the kick while the feed said only `Kicked <name>`, so the count did not drop. Fix: the row shows
+  2.4.1-XenonSE before release). Cause, from the script: with `Fill lobby` 4, 6 or 8 Bot Warfare's fill brings a
+  new bot in about a second after the kick while the feed said only `Kicked <name>` (the warning was there for 6v6
+  and 9v9 only), so the count did not drop, and nothing checked that a kick took effect. Likely as well (not proven
+  offline): the row switched one text element between `settext` (`None`) and `setplayernamestring` (the name).
+  Fix: the row shows
   `< name >` as plain text like the other rows; `Confirm kick` checks half a second later that the bot has left,
   kicks it again if not and says `Could not kick <name>` if it is still there; with a fill number set it says the
   fill brings in a new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE.

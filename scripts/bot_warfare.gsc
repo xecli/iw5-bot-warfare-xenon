@@ -2014,9 +2014,9 @@ port_menu_values()
 }
 
 // The bot to kick as "< name >" like the other value rows (the name as the server has it, without the clan tag), or
-// "None" with no bots. Sent only when it changes. 2.4.1-XenonSE drew the name with setplayernamestring on the same
-// element that showed "None" with settext; on the console the row kept "None" (or stayed blank) with bots in the
-// match, so the host could not see which bot Confirm kick would remove (BW-21).
+// "None" with no bots. Sent only when it changes. Until BW-21 the name was drawn with setplayernamestring on the
+// element that showed "None" with settext (one element switched between two kinds of text); a console video showed
+// "None" with bots in the match. Plain text, one kind, as every other row.
 port_menu_kickvalue( i )
 {
 	bot = self port_menu_kickbot();
