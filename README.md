@@ -28,7 +28,7 @@
 
 Computer-controlled players (bots) for Call of Duty: Modern Warfare 3 multiplayer on the Xbox 360, run as a
 [CodXe IW5](https://github.com/xecli/codxe) mod. Bots join, pick classes, move along waypoints, fight, play the objectives
-and use kill streaks in private matches, System Link and split screen. The host adds and tunes them from a new
+and use kill streaks in private matches and System Link (split-screen players there included). The host adds and tunes them from a new
 in-game menu built for a TV and a controller. 2.4.1-XenonSE is based on Bot Warfare by INeedGames / INeedBots and the
 first Xbox 360 port, 2.4.1-xenon, by Michael Oliver (codxenon). It is for players with a modded console running
 CodXe IW5 who want to play against or alongside bots.
@@ -49,7 +49,7 @@ CodXe IW5 who want to play against or alongside bots.
 | Game | Call of Duty: Modern Warfare 3 with **title update 24** (TU24) |
 | Plugin | [CodXe IW5](https://github.com/xecli/codxe) v0.1.0-beta.1 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
 
-**Use offline only:** for private matches, split screen and System Link, not for Xbox Live.
+**Use offline only:** for private matches and System Link, not for Xbox Live.
 
 ## Download and install
 
@@ -269,6 +269,9 @@ and maps without waypoints.
 - `Humans vs bots` moves players who are on the wrong team; a team change in the middle of a life kills, as the
   stock team menu does.
 - Split screen: the menu is laid out for one full screen.
+- The Split Screen menu's own offline game has no room for bots: the game sets its client limit (`sv_maxclients`)
+  to the number of local players, so `Add bots` says `Lobby full (1/1)` with one controller. Use System Link or a
+  private match; split-screen players can join those.
 
 ## Reporting problems
 
