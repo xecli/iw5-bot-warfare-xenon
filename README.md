@@ -241,7 +241,8 @@ and maps without waypoints.
   Fix: the row shows
   `< name >` as plain text like the other rows; `Confirm kick` checks half a second later that the bot has left,
   kicks it again if not and says `Could not kick <name>` if it is still there; with a fill number set it says the
-  fill brings in a new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE.
+  fill brings in a new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE; this fix has not been tested on a
+  console yet.
 
 </details>
 
