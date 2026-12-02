@@ -218,7 +218,7 @@ and maps without waypoints.
   intermission flag (the game's scripts know the flag by a number, `level._id_2F24`), so the wait never ended. Now
   the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1, so Add bots lasts
   for its match only, however the match ended; Fill lobby (`bots_manage_fill`) still keeps its count, and
-  `bots_port_carry` 1 gives the old behaviour. Not yet tested on a console.
+  `bots_port_carry` 1 gives the old behaviour. Tested on a console.
 - **Start-up broke on current CodXe IW5.** The old port replaced the stock callback script with a larger one, which
   CodXe IW5 now refuses, and used loose script files CodXe IW5 no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
   new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
