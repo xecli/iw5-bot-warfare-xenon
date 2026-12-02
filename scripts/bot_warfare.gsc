@@ -131,12 +131,19 @@ init()
 	if ( getdvar( "bots_port_names" ) == "" )
 		setdvar( "bots_port_names", 1 );
 
-	// port: Bot Warfare keeps the bots of a finished match for the next one (it sets bots_manage_add to the bot
-	// count at intermission). On the console the next match is often a new lobby, and the bots came back unasked.
-	// 0 (default): bots added with Add bots stay in their match only; Fill lobby still keeps its count.
+	// port: Bot Warfare keeps the bots of a finished match for the next one: at intermission its handleBots sets
+	// bots_manage_add to the bot count, and a dvar set by script keeps its value until the game is closed, so the
+	// next match (also in a new lobby) added that many bots at its start. bots_manage_add only ever holds bots
+	// asked for and not yet added, so what is left of it at a map start is that carry-over.
+	// 0 (default): cleared here, at every map start, before Bot Warfare's addBots reads it (1.5 s after the host is
+	// in): bots added with Add bots stay in their match only. Fill lobby is another dvar (bots_manage_fill) and
+	// still keeps its count. A new round of a round-based mode keeps its bots: they stay connected.
 	// 1: Bot Warfare's own carry-over.
 	if ( getdvar( "bots_port_carry" ) == "" )
 		setdvar( "bots_port_carry", 0 );
+
+	if ( !getdvarint( "bots_port_carry" ) )
+		setdvar( "bots_manage_add", 0 );
 
 	port_load_defaults();
 	port_names_apply();
@@ -159,20 +166,6 @@ init()
 
 	level thread note_missing_waypoints();
 	level thread show_bot_ranks();
-	level thread port_no_carry();
-}
-
-// port: undoes Bot Warfare's carry-over of the bots to the next match unless bots_port_carry is 1 (see init).
-// Bot Warfare writes the count once it sees level.intermission (polled every 0.05 s); this runs after it.
-port_no_carry()
-{
-	while ( !level.intermission )
-		wait 0.05;
-
-	wait 0.25;
-
-	if ( !getdvarint( "bots_port_carry" ) )
-		setdvar( "bots_manage_add", 0 );
 }
 
 // port: the game shows the rank and prestige a player had when he connected (stock _rank, onPlayerConnect). With

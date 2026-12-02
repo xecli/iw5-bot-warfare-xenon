@@ -211,9 +211,14 @@ and maps without waypoints.
 <summary>All fixes (symptom, cause and fix)</summary>
 
 - **Bots came back in the next match.** Seventeen bots added with Add bots joined again in a new System Link
-  lobby. Bot Warfare keeps the bot count for the next match at intermission, which suits a server's map rotation
-  but not a console lobby. Now Add bots lasts for its match only (`bots_port_carry` 0); Fill lobby still keeps its
-  count, and `bots_port_carry` 1 gives the old behaviour. Not yet tested on a console.
+  match. At intermission Bot Warfare's `handleBots` sets `bots_manage_add` to the bot count, a dvar set by script
+  keeps its value until the game is closed, and the next match adds that many bots 1.5 s after the host is in. This
+  suits a server's map rotation but not a console lobby. A first fix cleared the dvar after intermission but never
+  ran: it waited for `level.intermission`, and in a script compiled for the console that name is not the game's
+  intermission flag (the game's scripts know the flag by a number, `level._id_2F24`), so the wait never ended. Now
+  the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1, so Add bots lasts
+  for its match only, however the match ended; Fill lobby (`bots_manage_fill`) still keeps its count, and
+  `bots_port_carry` 1 gives the old behaviour. Not yet tested on a console.
 - **Start-up broke on current CodXe IW5.** The old port replaced the stock callback script with a larger one, which
   CodXe IW5 now refuses, and used loose script files CodXe IW5 no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
   new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
