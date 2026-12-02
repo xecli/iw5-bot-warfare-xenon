@@ -176,7 +176,7 @@ one before. D-pad down goes back from `More settings`.
 
 The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-warfare.md)):
 
-`bots_port_menu`, `bots_menu_theme`, `bots_port_fill`, `bots_port_names`, `bots_port_identity`, `bots_port_perf`,
+`bots_port_menu`, `bots_menu_theme`, `bots_port_fill`, `bots_port_carry`, `bots_port_names`, `bots_port_identity`, `bots_port_perf`,
 `bots_port_opt` and more; the defaults give the menu, names, ranks and performance changes described above.
 
 <details>
@@ -190,6 +190,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 | `bots_port_fill` | 0 | Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9 (the menu applies it to Bot Warfare's `bots_manage_fill`, `bots_manage_fill_mode`, `bots_manage_fill_kick`, `bots_team` and `bots_team_force`) |
 | `bots_port_hvb` | 0 | 1 humans vs bots |
 | `bots_port_freeze` | 0 | 1 bots held still |
+| `bots_port_carry` | 0 | 0 bots added with Add bots stay in their match only; 1 Bot Warfare's carry-over of the bots to the next match |
 | `bots_port_names` | 1 | 1 names from `botnames.txt` and clan tags; 0 plain names, no tags |
 | `bots_port_identity` | 1 | 1 ranks, prestige, titles and emblems spread like a real lobby's; 0 Bot Warfare's |
 | `bots_port_perf` | 2 | 0 Bot Warfare as shipped; 1 the target thread spread over the server frames; 2 and the cheap checks first; 3 test level (`bots_port_perf_mask`). Read at map start |
@@ -209,6 +210,10 @@ and maps without waypoints.
 <details>
 <summary>All fixes (symptom, cause and fix)</summary>
 
+- **Bots came back in the next match.** Seventeen bots added with Add bots joined again in a new System Link
+  lobby. Bot Warfare keeps the bot count for the next match at intermission, which suits a server's map rotation
+  but not a console lobby. Now Add bots lasts for its match only (`bots_port_carry` 0); Fill lobby still keeps its
+  count, and `bots_port_carry` 1 gives the old behaviour. Not yet tested on a console.
 - **Start-up broke on current CodXe IW5.** The old port replaced the stock callback script with a larger one, which
   CodXe IW5 now refuses, and used loose script files CodXe IW5 no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
   new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
