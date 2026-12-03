@@ -5,9 +5,7 @@
   <a href="#requirements"><img src="https://img.shields.io/badge/platform-Xbox%20360%20%7C%20MW3%20TU24-107C10" alt="Platform: Xbox 360, MW3 TU24"></a>
   <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20use%20with%20credit-blue" alt="Licence: free use with credit"></a>
   <a href="https://www.patreon.com/c/XeCLI"><img src="https://img.shields.io/badge/Patreon-Support-F96854?logo=patreon&logoColor=white" alt="Support on Patreon"></a>
-  <!-- DISCORD_INVITE: put the invite code in place of DISCORD_INVITE and move the next line out of this comment.
   <a href="https://discord.gg/DISCORD_INVITE"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
-  -->
 </p>
 
 <h1 align="center">Bot Warfare 2.4.1-XenonSE for MW3 Xbox 360</h1>
@@ -19,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><b>Download</b></a> ·
   <a href="#documentation"><b>Documentation</b></a> ·
-  <a href="#reporting-problems"><b>Report a problem</b></a> ·
+  <a href="#get-help"><b>Get help</b></a> ·
   <a href="#support"><b>Support</b></a> ·
   <a href="#credits-and-upstream"><b>Credits</b></a>
   <br>
@@ -28,9 +26,9 @@
 
 Computer-controlled players (bots) for Call of Duty: Modern Warfare 3 multiplayer on the Xbox 360, run as a
 [CodXe IW5](https://github.com/xecli/codxe) mod. Bots join, pick classes, move along waypoints, fight, play the objectives
-and use kill streaks in private matches and System Link (split-screen players there included). The host adds and tunes them from a new
-in-game menu built for a TV and a controller. 2.4.1-XenonSE is based on Bot Warfare by INeedGames / INeedBots and the
-first Xbox 360 port, 2.4.1-xenon, by Michael Oliver (codxenon). It is for players with a modded console running
+and use kill streaks in Private Match and System Link. The Split Screen menu has no room for bots (lobby 1/1). The
+host adds and tunes them from a new in-game menu built for a TV and a controller. 2.4.1-XenonSE is based on Bot
+Warfare by INeedGames / INeedBots and the first Xbox 360 port, 2.4.1-xenon, by Michael Oliver (codxenon). It is for players with a modded console running
 CodXe IW5 who want to play against or alongside bots.
 
 <table>
@@ -49,7 +47,7 @@ CodXe IW5 who want to play against or alongside bots.
 | Game | Call of Duty: Modern Warfare 3 with **title update 24** (TU24) |
 | Plugin | [CodXe IW5](https://github.com/xecli/codxe) v0.1.0-beta.1 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
 
-**Use offline only:** for private matches and System Link, not for Xbox Live.
+**For Private Match and System Link** (the Split Screen menu has no room for bots). Never public matches. Read the [Xbox LIVE note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
 
 ## Download and install
 
@@ -107,12 +105,11 @@ Two controller-friendly pages: add and kick bots, presets, fill lobby up to 9v9,
 
 ### Performance
 
-Less script work per bot and server frame: the vest box list, the menu texts and the team and class polls are
-throttled, bots that spawn together no longer trace in the same frame, and the target search, look and bone tests use
-CodXe IW5's native bot helpers where the plugin build has them. The bots' decisions stay Bot Warfare's. Each change has a
-bit in `bots_port_opt`, and `bots_port_perf 0` runs Bot Warfare as shipped. [Dvars](#dvars), [Fixes](#fixes)
+Bots cost less frame time than in 2.4.1-xenon: a console hosting 17 bots runs at 60 fps on average. The bots'
+decisions stay Bot Warfare's. `bots_port_perf 0` turns the changes off. Details: [Dvars](#dvars),
+[docs/advanced.md](docs/advanced.md).
 
-### Works with current CodXe IW5
+### Runs as a base mod
 
 Bot Warfare starts from one entry script, `scripts/bot_warfare`, that CodXe IW5 runs at every map start, with Bot
 Warfare's scripts in the same `mod.ff`; it runs as a base mod under game mode mods such as the
@@ -130,11 +127,10 @@ Host only, in a match:
 | A | choose: run the row, or step its value to the next one (as d-pad right); on `Add bots` add the N bots shown |
 
 D-pad up is not used. Rows that d-pad left/right change show their value as `< value >` (`Kick a bot` too: `< name >`,
-or `None` with no bots). While the menu is open weapon switching is off, so d-pad right does not pull out a
-killstreak and d-pad left does not change the weapon, and the player stands still on the ground (as with Bot
-Warfare's menu; in the air he is not held). The buttons keep their game function otherwise (d-pad down also uses its
-action slot: on the console the game's own killstreak code shuffles the killstreak selection down on it, as with Bot
-Warfare's own menu).
+or `None` with no bots).
+
+While the menu is open you stand still and cannot switch weapons. D-pad down also moves the killstreak selection, as
+in Bot Warfare's own menu.
 
 The `rx_menu` port of the [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection) uses
 d-pad up and left, X and B, but only while its own menu is open, and Bot Warfare uses d-pad left/right only while its
@@ -278,16 +274,23 @@ and maps without waypoints.
 - The waypoint editor is in the package (off unless `bots_main_debug` is set); its keys are PC keys.
 - `Humans vs bots` moves players who are on the wrong team; a team change in the middle of a life kills, as the
   stock team menu does.
-- Split screen: the menu is laid out for one full screen.
+- Split Screen: the menu is laid out for one full screen.
 - The Split Screen menu's own offline game has no room for bots: the game sets its client limit (`sv_maxclients`)
   to the number of local players, so `Add bots` says `Lobby full (1/1)` with one controller. Use System Link or a
-  private match; split-screen players can join those.
+  Private Match; Split Screen players can join those.
 
-## Reporting problems
+## Get help
 
-Open an issue on [xecli/iw5-bot-warfare-xenon](https://github.com/xecli/iw5-bot-warfare-xenon/issues) (not on the
-original Bot Warfare repositories) with the version (2.4.1-XenonSE), the CodXe IW5 build string from the first line of
-`_codxe\games\iw5\codxe.log`, your `codxe.json`, the map and mode, and `codxe.log`.
+- **Discord:** ask in `#help` on the XeCLI Discord: https://discord.gg/DISCORD_INVITE
+- **GitHub Issues:** report a bug on [xecli/iw5-bot-warfare-xenon](https://github.com/xecli/iw5-bot-warfare-xenon/issues), not on the original Bot Warfare repositories.
+- **Docs:** the [Get help](https://xecli.github.io/OpenAssetTools/guide/get-help/) page says what to check first.
+
+Attach to a report:
+
+1. the version, 2.4.1-XenonSE, and the CodXe IW5 build string from the first line of `codxe.log`;
+2. `codxe.log` from `_codxe\games\iw5\`, and `codxe.prev.log` after a crash or freeze;
+3. your `codxe.json`;
+4. the map and the mode, and what you did.
 
 ## Building from source
 
@@ -336,12 +339,21 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
 
 </details>
 
+## MW3 Xbox 360 projects
+
+| Project | What it is |
+|---|---|
+| [CodXe IW5](https://github.com/xecli/codxe) | The plugin that loads custom maps and mods in MW3 multiplayer on the Xbox 360 |
+| [OpenAssetTools IW5 Xbox 360](https://github.com/xecli/OpenAssetTools) | Tools that dump and build MW3 Xbox 360 fastfiles for mods and maps |
+| [Starter Pack](https://github.com/xecli/codxe/releases) | Menu theme, fonts, Global Thermonuclear War, two test rooms and two example mods with source; a zip on the CodXe IW5 release |
+| [Bot Warfare 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon) | Bots with a host menu made for a TV and a controller |
+| [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection) | 34 Plutonium IW5 scripts by Resxt, ported to the Xbox 360 |
+
+Modding guide for all of them: [xecli.github.io/OpenAssetTools](https://xecli.github.io/OpenAssetTools/).
+
 ## Support
 
-2.4.1-XenonSE is free. [Patreon](https://www.patreon.com/c/XeCLI) supports XeCLI's 2.4.1-XenonSE work: the host menu,
-the bot identities, the performance changes and testing on real consoles. Bot Warfare itself is the work of INeedGames /
-INeedBots, and the first Xbox 360 port, 2.4.1-xenon, of Michael Oliver (codxenon); see
-[Credits and upstream](#credits-and-upstream). Bug reports help too: see [Reporting problems](#reporting-problems).
+If you'd like to support development, you can do so on Patreon: https://www.patreon.com/c/XeCLI.
 
 ## Credits and upstream
 
