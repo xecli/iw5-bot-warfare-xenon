@@ -77,7 +77,7 @@ Bot Warfare's bots with realistic names, clan tags, ranks and emblems, and waypo
 | Bot Warfare's bots | Bots pick classes, follow waypoints, fight, play the objectives, use kill streaks, camp and throw grenades, as in Bot Warfare 2.4.1. [README.bot-warfare.md](README.bot-warfare.md) |
 | Realistic names | 300 gamertag-style names from `scriptdata/botnames.txt`, starting at a random place each launch. [Fixes](#fixes) |
 | Clan tags | About 3 bots in 4 get a clan tag from `scriptdata/clantags.txt`. [Fixes](#fixes) |
-| Ranks and emblems | Rank, prestige (0 to 10), title and emblem per bot, spread like a real lobby's and allowed for its rank (`bots_port_identity`). [Dvars](#dvars) |
+| Ranks and emblems | Rank, prestige (0 to 20), title and emblem per bot, spread like a real lobby's and allowed for its rank (`bots_port_identity`). [Dvars](#dvars) |
 | Waypoints | 42 maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On other maps bots fight what they see, and the feed says the map has no waypoints. [Known limits](#known-limits) |
 
 </details>
@@ -225,7 +225,7 @@ and maps without waypoints.
 - **Every bot named `bota` ... `botq`, the same order every launch.** 300 gamertag-style names, starting at a random
   place each launch.
 - **Bots showed the rank of an empty profile on the scoreboard; every bot had the first player's prestige; ranks,
-  titles and emblems nobody of that rank could have.** Rank, prestige (0 to 10), title and emblem are set per bot at
+  titles and emblems nobody of that rank could have.** Rank, prestige (0 to 20), title and emblem are set per bot at
   the end of its connect frame, spread like a real lobby's and allowed for its rank.
 - **No clan tags.** CodXe IW5 gives about 3 bots in 4 a tag from `clantags.txt`.
 - **`Add 5 bots` in a full lobby said `Adding 5 bots` and nothing happened.** The add rows count the free slots and

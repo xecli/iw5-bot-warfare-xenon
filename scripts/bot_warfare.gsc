@@ -165,6 +165,7 @@ init()
 	level thread maps\mp\bots\_wp_editor::init();
 
 	level thread note_missing_waypoints();
+	port_prestige_icons();
 	level thread show_bot_ranks();
 }
 
@@ -215,22 +216,51 @@ show_bot_rank()
 	self setrank( rank, prestige );
 }
 
+// The highest prestige: the last column of mp/rankIconTable.csv with an icon (TU24 patch_mp: 20), at least
+// level.maxprestige, at most 20; the icons above 10 are precached (the stock _rank precaches up to 10 only).
+// At init, before any wait, so precaching is allowed.
+port_prestige_icons()
+{
+	table_max = 10;
+
+	if ( isdefined( level.maxprestige ) )
+		table_max = level.maxprestige;
+
+	max_prestige = table_max;
+
+	for ( p = max_prestige + 1; p <= 20; p++ )
+	{
+		if ( tablelookup( "mp/rankIconTable.csv", 0, 0, p + 1 ) != "" )
+			max_prestige = p;
+	}
+
+	if ( max_prestige > 20 )
+		max_prestige = 20;
+
+	if ( max_prestige < 0 )
+		max_prestige = 0;
+
+	level.bw_port_maxprestige = max_prestige;
+
+	for ( p = 11; p <= max_prestige; p++ )
+		precacheshader( tablelookup( "mp/rankIconTable.csv", 0, 0, p + 1 ) );
+}
+
 // port (xenon.7): Bot Warfare gives a bot a rank around the players' (normal distribution, so at a host of level 80
 // nearly every bot is 70 to 80), a prestige from 0 to 11 with the same chance each, and a title and an emblem from
 // every row of the tables, the ones no player of that rank can have among them. This takes the place of those four.
-// Prestige: u*u spread over 0 to 10 (xenon.15: no prestige above 10), so about one bot in four is
-// prestige 0. Level: prestige 0 from 15 to 80, a prestiged player anywhere from 1 to 80, the middle levels most
-// likely. 10 bots in 100 go straight to prestige 10 level 80, and level 80 is taken by 20 in 100 at prestige 0, 30
-// in 100 when prestiged and 80 in 100 at prestige 10: prestige 10 level 80 about 13 bots in 100 (1 to 3 in a lobby
-// of 17), level 80 about 37 in 100. Called once per bot at the end of its connect frame; a few table lookups.
+// Prestige: u*u spread over 0 to the game's highest prestige (port_prestige_icons: 20 on TU24). The owner capped
+// it at 10 in xenon.15, then saw prestige 11 to 20 working (2026-12-03): back to 20. 12 bots in 100 go straight to
+// the top (highest prestige, level 80). Level: prestige 0 from 15 to 80, a prestiged player anywhere from 1 to 80.
+// Called once per bot at the end of its connect frame; a few table lookups.
 port_set_identity()
 {
-	max_prestige = 10;
+	max_prestige = level.bw_port_maxprestige;
 
-	if ( isdefined( level.maxprestige ) && level.maxprestige < 10 )
-		max_prestige = level.maxprestige;
+	if ( !isdefined( max_prestige ) )
+		max_prestige = 10;
 
-	top = randomint( 100 ) < 10;
+	top = randomint( 100 ) < 12;
 	u = randomfloat( 1 );
 	prestige = int( ( max_prestige + 1 ) * u * u );
 
