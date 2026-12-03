@@ -262,7 +262,11 @@ and maps without waypoints.
 
 ## Known limits
 
-- Up to 18 players, bots included.
+- Needs CodXe IW5 on MW3 with title update 24. Other title updates and single player are not supported. Xenia Canary
+  was not tested for this release.
+- Up to 18 players, bots included, so at most 17 bots with one human.
+- Bot Warfare takes one of CodXe IW5's four base mod slots. Its `mod.ff` takes a 64 KB share of script memory, and its
+  entry script, `scripts/bot_warfare`, is one of the 64 new scripts that all loaded mods share.
 - Bots navigate only on maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On any
   other map bots fight what they see but do not move around the map; the feed says so.
 - Bots do not appear in the pre-game lobby. Bots added there join when the match starts again.
