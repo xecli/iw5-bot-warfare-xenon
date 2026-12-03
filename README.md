@@ -43,11 +43,11 @@ CodXe IW5 who want to play against or alongside bots.
 
 | | |
 |---|---|
-| Console | An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary |
+| Console | An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary (Xenia Canary was not tested for this release) |
 | Game | Call of Duty: Modern Warfare 3 with **title update 24** (TU24) |
 | Plugin | [CodXe IW5](https://github.com/xecli/codxe) v0.1.0-beta.1 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
 
-**For Private Match and System Link** (the Split Screen menu has no room for bots). Never public matches. Read the [Xbox LIVE note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
+**For Private Match and System Link** (the Split Screen menu has no room for bots). Never public matches. Read the [Xbox Live note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
 
 ## Download and install
 
@@ -189,7 +189,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 | `bots_port_carry` | 0 | 0 bots added with Add bots stay in their match only; 1 Bot Warfare's carry-over of the bots to the next match |
 | `bots_port_names` | 1 | 1 names from `botnames.txt` and clan tags; 0 plain names, no tags |
 | `bots_port_identity` | 1 | 1 ranks, prestige, titles and emblems spread like a real lobby's; 0 Bot Warfare's |
-| `bots_port_perf` | 2 | 0 Bot Warfare as shipped; 1 the target thread spread over the server frames; 2 and the cheap checks first; 3 test level (`bots_port_perf_mask`). Read at map start |
+| `bots_port_perf` | 2 | 0 Bot Warfare as shipped; 1 the target thread spread over the server frames; 2 and the cheap checks first; 3 is for testing only. Read at map start |
 | `bots_port_opt` | 223 | with `bots_port_perf` 1 or more, which performance changes are on, one bit each ([the bits](docs/advanced.md#bots_port_opt-bits)) |
 | `bots_loadout_prestige` | -2 | random prestige for the weapons pick (Bot Warfare's default gives every bot the first player's) |
 
@@ -206,19 +206,14 @@ and maps without waypoints.
 <details>
 <summary>All fixes (symptom, cause and fix)</summary>
 
-- **Bots came back in the next match.** Seventeen bots added with Add bots joined again in a new System Link
-  match. At intermission Bot Warfare's `handleBots` sets `bots_manage_add` to the bot count, a dvar set by script
-  keeps its value until the game is closed, and the next match adds that many bots 1.5 s after the host is in. This
-  suits a server's map rotation but not a console lobby. A first fix cleared the dvar after intermission but never
-  ran: it waited for `level.intermission`, and in a script compiled for the console that name is not the game's
-  intermission flag (the game's scripts know the flag by a number, `level._id_2F24`), so the wait never ended. Now
-  the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1, so Add bots lasts
-  for its match only, however the match ended; Fill lobby (`bots_manage_fill`) still keeps its count, and
-  `bots_port_carry` 1 gives the old behaviour. Tested on a console.
+- **Bots came back in the next match.** Bot Warfare sets `bots_manage_add` to the bot count at intermission, and a
+  dvar set by script keeps its value until the game is closed. This suits a server's map rotation but not a console
+  lobby. Now the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1. Fill lobby
+  (`bots_manage_fill`) still keeps its count. Tested on a console.
 - **Start-up broke on current CodXe IW5.** The old port replaced the stock callback script with a larger one, which
   CodXe IW5 now refuses, and used loose script files CodXe IW5 no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
   new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
-- **The server stopped for good at the first bot join** (an early build of this port). Vector constants such as
+- **The server stopped for good at the first bot join.** Vector constants such as
   `( 0, 0, 50 )` compiled by gsc-tool 1.4.10 (`-s xb2`) have a zero byte before their numbers, which the game takes
   for a heap value and frees. The entry script makes vectors from variables, and the build fails on any vector
   constant (`xenonse/tools/check_vectors.py`, `xenonse/tools/fix_vectors.py --check`).
@@ -239,15 +234,11 @@ and maps without waypoints.
   and bots that spawned together all traced in the same frame. Each is throttled, spread or done by CodXe IW5 (see
   `bots_port_perf` and `bots_port_opt`); the bots' decisions stay Bot Warfare's.
 - **No sign on the console when a map has no waypoints.** A yellow feed line, three times.
-- **`Confirm kick` seemed to do nothing; `Kick a bot` showed `None` with bots in the match** (System Link, console;
-  2.4.1-XenonSE before release). Cause, from the script: with `Fill lobby` 4, 6 or 8 Bot Warfare's fill brings a
-  new bot in about a second after the kick while the feed said only `Kicked <name>` (the warning was there for 6v6
-  and 9v9 only), so the count did not drop, and nothing checked that a kick took effect. Likely as well (not proven
-  offline): the row switched one text element between `settext` (`None`) and `setplayernamestring` (the name).
-  Fix: the row shows
-  `< name >` as plain text like the other rows; `Confirm kick` checks half a second later that the bot has left,
-  kicks it again if not and says `Could not kick <name>` if it is still there; with a fill number set it says the
-  fill brings in a new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE; tested on a console.
+- **`Confirm kick` seemed to do nothing; `Kick a bot` showed `None` with bots in the match.** With `Fill lobby` 4, 6
+  or 8, Bot Warfare brings in a new bot about a second after a kick, so the count did not drop. Now the row shows
+  `< name >` as plain text; `Confirm kick` checks half a second later that the bot has left, kicks it again if not,
+  and says `Could not kick <name>` if it is still there. With a fill number set, the feed says the fill brings in a
+  new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE; tested on a console.
 
 </details>
 
