@@ -84,7 +84,10 @@ def candidates(bc):
 
 
 def close(a, b):
-    return all(abs(x - y) <= 1e-3 * max(1.0, abs(x)) for x, y in zip(a, b))
+    # a: floats read from the bytecode, b: the disassembly's printed constant. A printed 0 must be exactly 0:
+    # a loose match let other bytes with tiny float values (e.g. 7.6e-06, 2.3e-39) pass as ( 0, 0, 0 )
+    # (rx_mapvote xenon.5, 2026-12-04; the --check step caught it).
+    return all((x == 0.0) if y == 0.0 else abs(x - y) <= 1e-3 * max(1.0, abs(x)) for x, y in zip(a, b))
 
 
 def fix(tool, path, check, keep):
