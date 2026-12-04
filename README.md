@@ -206,6 +206,9 @@ and maps without waypoints.
 <details>
 <summary>All fixes (symptom, cause and fix)</summary>
 
+- **Menu rows went blank in the Contrast theme.** After a change of page (main page to More settings and back), the
+  row that had been selected kept the selected text colour, which is black in the Contrast theme, until the cursor
+  passed over it. Now every row is painted again when the page changes. Tested on a console.
 - **Bots came back in the next match.** Bot Warfare sets `bots_manage_add` to the bot count at intermission, and a
   dvar set by script keeps its value until the game is closed. This suits a server's map rotation but not a console
   lobby. Now the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1. Fill lobby
@@ -329,7 +332,7 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
   emblems like real players'; start-up from one CodXe IW5 entry script with Bot Warfare's scripts in `mod.ff`; no
   vector constants; less script work per bot with CodXe IW5's native bot helpers; feed line for maps without waypoints;
   d-pad left/right change values, `Add bots` picks 1 to 17 in one row, no killstreak from d-pad right while the
-  menu is open; `Kick a bot` shows `< name >` like the other value rows.
+  menu is open; `Kick a bot` shows `< name >` like the other value rows; rows keep their colours after a change of page.
 - **2.4.1-xenon** (Michael Oliver): the first Xbox 360 port on CoD Xe.
 
 </details>

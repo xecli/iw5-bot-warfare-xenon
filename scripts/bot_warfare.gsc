@@ -1973,7 +1973,13 @@ port_menu_page( page, sel )
 	if ( sel >= level.bwm_ids[page].size )
 		sel = 0;
 
+	// Every row is painted again: the row selected on the page before keeps the selected text colour otherwise
+	// (black in the Contrast theme, so it looked empty until the cursor passed over it).
 	self.bwm_sel = -1;
+
+	for ( i = 0; i < level.bwm_rows; i++ )
+		self port_menu_rowcolor( i );
+
 	self port_menu_move( sel );
 }
 
