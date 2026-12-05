@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/header.jpg" width="888" alt="Bot Warfare 2.4.1-XenonSE: bots for Modern Warfare 3 on Xbox 360"></p>
 
 <p align="center">
-  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-orange" alt="Release 2.4.1-XenonSE"></a>
+  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-blue" alt="Release 2.4.1-XenonSE"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/platform-Xbox%20360%20%7C%20MW3%20TU24-107C10" alt="Platform: Xbox 360, MW3 TU24"></a>
   <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20use%20with%20credit-blue" alt="Licence: free use with credit"></a>
   <a href="https://www.patreon.com/c/XeCLI"><img src="https://img.shields.io/badge/Patreon-Support-F96854?logo=patreon&logoColor=white" alt="Support on Patreon"></a>
@@ -21,7 +21,7 @@
   <a href="#support"><b>Support</b></a> ·
   <a href="#credits-and-upstream"><b>Credits</b></a>
   <br>
-  <sub>Release: Bot Warfare 2.4.1-XenonSE for CodXe IW5 v0.1.0-beta.1 (Modern Warfare 3, Xbox 360, TU24)</sub>
+  <sub>Release: Bot Warfare 2.4.1-XenonSE for CodXe IW5 v1.0.0 (Modern Warfare 3, Xbox 360, TU24)</sub>
 </p>
 
 Computer-controlled players (bots) for Call of Duty: Modern Warfare 3 multiplayer on the Xbox 360, run as a
@@ -45,7 +45,7 @@ CodXe IW5 who want to play against or alongside bots.
 |---|---|
 | Console | An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary (Xenia Canary was not tested for this release) |
 | Game | Call of Duty: Modern Warfare 3 with **title update 24** (TU24) |
-| Plugin | [CodXe IW5](https://github.com/xecli/codxe) v0.1.0-beta.1 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
+| Plugin | [CodXe IW5](https://github.com/xecli/codxe) v1.0.0 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
 
 **For Private Match and System Link** (the Split Screen menu has no room for bots). Never public matches. Read the [Xbox Live note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
 
@@ -252,7 +252,7 @@ and maps without waypoints.
 | This README | Install, features, [controls](#controls), [menu rows](#menu-rows), [dvars](#dvars), [fixes](#fixes), [changelog](#changelog) |
 | [docs/advanced.md](docs/advanced.md) | The `bots_port_opt` performance bits |
 | [README.bot-warfare.md](README.bot-warfare.md) | The original Bot Warfare README as in 2.4.1-xenon: the full list of `bots_*` dvars and the waypoint editor |
-| [CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v0.1.0-beta.1/docs/iw5.md) | Mod folders, base mods, bot functions and the material planner |
+| [CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v1.0.0/docs/iw5.md) | Mod folders, base mods, bot functions and the material planner |
 
 ## Known limits
 

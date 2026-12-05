@@ -885,7 +885,7 @@ port_native()
 				level.bw_port_native = 2;
 		}
 
-		// bit 64: botcansee, from botnative 2 (CodXe IW5 v0.1.0-beta.1)
+		// bit 64: botcansee, from botnative 2 (CodXe IW5 v1.0.0)
 		level.bw_port_native_bones = port_bit( level.bw_port_opt, 64 ) && level.bw_port_native > 1;
 	}
 

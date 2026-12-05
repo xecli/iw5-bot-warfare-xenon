@@ -18,4 +18,4 @@ every bit below.
 | 128 | movement, aim and last stand threads as one |
 
 Bits 1, 2 and 64 fall back to the script on a plugin without the native bot helpers, which are described in the
-[CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v0.1.0-beta.1/docs/iw5.md#gsc-player-methods).
+[CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v1.0.0/docs/iw5.md#gsc-player-methods).
