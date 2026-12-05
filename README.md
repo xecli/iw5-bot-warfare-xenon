@@ -63,8 +63,9 @@ CodXe IW5 who want to play against or alongside bots.
    `{"base_mods": ["bot_warfare"], "active_mod": ""}` (or `{"active_mod": "bot_warfare"}` on its own).
 4. Start multiplayer again. In a match the host presses **d-pad down** for the bot menu.
 
-A match starts without bots; the host adds them from the menu. The `_codxe\mods\bot_warfare` folder of 2.4.1-xenon is
-not read any more. To install from this repository instead, copy `xenonse/package/mod.ff` and the `scriptdata` folder
+A match starts without bots; the host adds them from the menu. If Bot Warfare 2.4.1-xenon is installed, delete its `bot_warfare` folder first (in `_codxe\mods\` or
+`_codxe\games\iw5\mods\`); do not copy the new files over it, or its old start-up scripts load too.
+To install from this repository instead, copy `xenonse/package/mod.ff` and the `scriptdata` folder
 into the same mod folder.
 
 ## Features
@@ -217,8 +218,8 @@ and maps without waypoints.
   dvar set by script keeps its value until the game is closed. This suits a server's map rotation but not a console
   lobby. Now the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1. Fill lobby
   (`bots_manage_fill`) still keeps its count. Tested on a console.
-- **Start-up broke on current CodXe IW5.** The old port replaced the stock callback script with a larger one, which
-  CodXe IW5 now refuses, and used loose script files CodXe IW5 no longer loads. Now `scripts/bot_warfare` in `mod.ff` is a
+- **Start-up broke on current CodXe IW5.** The old port started from a larger copy of the stock callback script and
+  loose script files, which did not start on current CodXe IW5. Now `scripts/bot_warfare` in `mod.ff` is a
   new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
 - **The server stopped for good at the first bot join.** Vector constants such as
   `( 0, 0, 50 )` compiled by gsc-tool 1.4.10 (`-s xb2`) have a zero byte before their numbers, which the game takes

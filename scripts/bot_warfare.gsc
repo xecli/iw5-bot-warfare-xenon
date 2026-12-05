@@ -249,8 +249,8 @@ port_prestige_icons()
 // port (xenon.7): Bot Warfare gives a bot a rank around the players' (normal distribution, so at a host of level 80
 // nearly every bot is 70 to 80), a prestige from 0 to 11 with the same chance each, and a title and an emblem from
 // every row of the tables, the ones no player of that rank can have among them. This takes the place of those four.
-// Prestige: u*u spread over 0 to the game's highest prestige (port_prestige_icons: 20 on TU24). The owner capped
-// it at 10 in xenon.15, then saw prestige 11 to 20 working (2026-12-03): back to 20. 12 bots in 100 go straight to
+// Prestige: u*u spread over 0 to the game's highest prestige (port_prestige_icons: 20 on TU24). Capped at 10 in
+// xenon.15; prestige 11 to 20 work on TU24, so back to 20. 12 bots in 100 go straight to
 // the top (highest prestige, level 80). Level: prestige 0 from 15 to 80, a prestiged player anywhere from 1 to 80.
 // Called once per bot at the end of its connect frame; a few table lookups.
 port_set_identity()
