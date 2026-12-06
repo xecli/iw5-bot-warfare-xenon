@@ -102,7 +102,7 @@ Two controller-friendly pages: add and kick bots, presets, fill lobby up to 9v9,
 | Presets | Casual (Easy, no camping, no grenades, slow reactions), Normal, Sweaty (Expert, camping, grenades, fast reactions). [Menu rows](#menu-rows) |
 | Fill lobby | Off, 4, 6, 8, **6v6** and **9v9**; humans vs bots and rebalance teams for team modes. [Menu rows](#menu-rows) |
 | Kick a chosen bot | Pick a bot by name and confirm, or remove all bots. [Menu rows](#menu-rows) |
-| Themes | Dark, CodXe, Blue and Contrast (`bots_menu_theme`). [Dvars](#dvars) |
+| Themes | Dark, `CodXe`, Blue and Contrast (`bots_menu_theme`). [Dvars](#dvars) |
 | Save as default | Writes the current settings to `scriptdata\bw_defaults.txt`, read at the first map of every launch. [Menu rows](#menu-rows) |
 | Clear feedback | Green feed lines for done, yellow for refused or warnings. [Fixes](#fixes) |
 
@@ -165,7 +165,7 @@ Ten rows on the **Bot Warfare** page and eleven on **More settings**.
 | | `Reaction speed` | Fastest, Fast, Normal, Slow, Slowest |
 | | `Freeze bots` | On / Off |
 | | `Names and clan tags` | On / Off (for bots that join afterwards) |
-| | `Theme` | Dark, CodXe, Blue, Contrast |
+| | `Theme` | Dark, `CodXe`, Blue, Contrast |
 | | `Save as default` | writes `scriptdata\bw_defaults.txt` |
 
 </details>
@@ -186,7 +186,7 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 | Dvar | Default | Meaning |
 |---|---|---|
 | `bots_port_menu` | 1 | 1 the XenonSE menu, 0 Bot Warfare's own (read at map start) |
-| `bots_menu_theme` | 0 | 0 Dark, 1 CodXe, 2 Blue, 3 Contrast |
+| `bots_menu_theme` | 0 | 0 Dark, 1 `CodXe`, 2 Blue, 3 Contrast |
 | `bots_port_addn` | 1 | the number `Add bots` adds (1-17) |
 | `bots_port_fill` | 0 | Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9 (the menu applies it to Bot Warfare's `bots_manage_fill`, `bots_manage_fill_mode`, `bots_manage_fill_kick`, `bots_team` and `bots_team_force`) |
 | `bots_port_hvb` | 0 | 1 humans vs bots |
@@ -269,8 +269,8 @@ and maps without waypoints.
 - Bots navigate only on maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On any
   other map bots fight what they see but do not move around the map; the feed says so.
 - Bots do not appear in the pre-game lobby. Bots added there join when the match starts again.
-- A match holds at most 4704 materials. With Bot Warfare and the CodXe IW5 menu fonts loaded, the largest stock map
-  (Resistance) needs about 4684, so other mods can add only about 20 materials on the largest maps. CodXe IW5 refuses a
+- A match holds at most 4704 materials. With Bot Warfare and the CodXe IW5 menu fonts loaded, the largest stock maps
+  leave room for about 20 more materials. CodXe IW5 refuses a
   lobby start that would go over the limit.
 - Bot Warfare's scripts are the compiled scripts of 2.4.1-xenon, unchanged (`xenonse/xenon-bin`). The sources under
   `maps/mp/bots` use the PC names of stock functions and do not compile to the same scripts for the Xbox 360.
