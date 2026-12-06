@@ -12,7 +12,7 @@
 //   start, fast_restart and round switch, so no stock script is replaced;
 // - the adapter (Bot Warfare's builtins on CodXe's script functions) is the one of bots_adapter_codxe, unchanged;
 // - port: a line in the message feed when the map has no waypoints;
-// - port: less script work per bot and server frame (bots_port_perf, xenon.4 and xenon.5), by replacing whole
+// - port: less script work per bot and server frame (bots_port_perf), by replacing whole
 //   functions of Bot Warfare with replacefunc;
 // - port: realistic names, ranks, prestige, titles, emblems (port_set_identity) and clan tags (CodXe);
 // - port: the host menu (port_menu_*): two pages, four themes, presets, fill lobby (also 6v6 and 9v9), humans vs
@@ -50,22 +50,22 @@ init()
 	if ( getdvar( "bots_loadout_prestige" ) == "" )
 		setdvar( "bots_loadout_prestige", -2 );
 
-	// port (xenon.7): 1 the port's rank, prestige, title and emblem for each bot (port_set_identity); 0 Bot Warfare's.
+	// port: 1 the port's rank, prestige, title and emblem for each bot (port_set_identity); 0 Bot Warfare's.
 	if ( getdvar( "bots_port_identity" ) == "" )
 		setdvar( "bots_port_identity", 1 );
 
 	// port: less script work per bot (replacefunc, CodXe function number 0x9E). Read at each map start.
 	// 0 Bot Warfare as shipped; 1 the target thread spread over the server frames (port_target); 2 and the cheap
 	// checks first (port_target_loop); 3 and the replacements of port_init_perf3 that bots_port_perf_mask selects
-	// (one bit each, see there). xenon.5 and xenon.6 made 3 the default and the server stopped at the first bot join
-	// on the console, so 2 stays the default until the console has proven 3.
+	// (one bit each, see there). With 3 as the default an early build stopped the server at the first bot join,
+	// so 2 is the default.
 	if ( getdvar( "bots_port_perf" ) == "" )
 		setdvar( "bots_port_perf", 2 );
 
 	if ( getdvar( "bots_port_perf_mask" ) == "" )
 		setdvar( "bots_port_perf_mask", 6399 );
 
-	// port (xenon.8): bots_port_opt, one bit each, read at map start with bots_port_perf 1 or more (0 is Bot Warfare
+	// port: bots_port_opt, one bit each, read at map start with bots_port_perf 1 or more (0 is Bot Warfare
 	// as shipped, with none of them):
 	//   1 the target search asks CodXe for the players in the bot's view (botcandidates) and looks only at those and
 	//     the targets it already tracks (needs bots_port_perf 2 and a CodXe with botnative 1; else the full loop)
@@ -74,14 +74,14 @@ init()
 	//     own look (port_lookat_script)
 	//   4 the vest box list (auditmodels, every frame for the level, bots or not) twice a second
 	//   8 the open Bot Warfare menu rebuilds its option texts four times a second instead of every frame
-	//  16 (xenon.9) the team and class polls of _bot_script (every frame for every bot, alive or dead, for the whole
+	//  16 the team and class polls of _bot_script (every frame for every bot, alive or dead, for the whole
 	//     match) look twice a second once the team and class are set (port_teamwatch, port_classwatch; level 3 mask
-	//     bits 32 and 64 since xenon.5, run on the console with xenon.6b)
-	//  64 (xenon.9) the bone tests of the target search done by CodXe in one call per player (botcansee: tag
+	//     bits 32 and 64)
+	//  64 the bone tests of the target search done by CodXe in one call per player (botcansee: tag
 	//     positions, sight trace, then bullet trace, as port_checktraceforbone; needs CodXe botnative 2)
-	// 128 (xenon.9) the movement, aim and last stand threads of each bot as one thread (level 3 mask bits 1, 2 and 4,
-	//     port_bot_thread: the same work in the same frames with fewer thread wakes; run on the console with
-	//     xenon.6b); not with bots_port_perf 3, where the mask decides
+	// 128 the movement, aim and last stand threads of each bot as one thread (level 3 mask bits 1, 2 and 4,
+	//     port_bot_thread: the same work in the same frames with fewer thread wakes);
+	//     not with bots_port_perf 3, where the mask decides
 	if ( getdvar( "bots_port_opt" ) == "" )
 		setdvar( "bots_port_opt", 223 );
 
@@ -155,7 +155,7 @@ init()
 	// port (2.4.1-XenonSE): Freeze bots and Humans vs bots
 	level thread port_bots_loop();
 
-	// port (xenon.16): the port's host menu (port_menu_*), with themes (bots_menu_theme). bots_port_menu 0 (read at
+	// port: the port's host menu (port_menu_*), with themes (bots_menu_theme). bots_port_menu 0 (read at
 	// map start) gives Bot Warfare's own menu.
 	if ( getdvarint( "bots_port_menu" ) )
 		level thread port_menu_init();
@@ -186,8 +186,8 @@ show_bot_rank()
 {
 	self endon( "disconnect" );
 
-	// xenon.14: at the end of the connect frame, not a second later. Bot Warfare's add_bot marks the bot and sets
-	// its rank in that frame; the scoreboard's record of a bot (party member record, 0x8218E360) is filled from
+	// At the end of the connect frame, not a second later. Bot Warfare's add_bot marks the bot and sets
+	// its rank in that frame; the scoreboard's record of a bot (its party member record) is filled from
 	// the client info only once, while its name is empty, from the first snapshot that has the bot. With "wait 1"
 	// it kept the rank and prestige the bot had in that first snapshot, whatever setrank gave later.
 	waittillframeend;
@@ -195,7 +195,7 @@ show_bot_rank()
 	if ( !isdefined( self.pers[ "isBot" ] ) || !self.pers[ "isBot" ] )
 		return;
 
-	// port (xenon.7): once per bot (pers stays over map changes), a rank, prestige, title and emblem like a real
+	// port: once per bot (pers stays over map changes), a rank, prestige, title and emblem like a real
 	// player's in place of Bot Warfare's. bots_port_identity 0 keeps Bot Warfare's.
 	if ( !isdefined( self.pers[ "bw_port_identity" ] ) && getdvarint( "bots_port_identity" ) )
 	{
@@ -246,11 +246,11 @@ port_prestige_icons()
 		precacheshader( tablelookup( "mp/rankIconTable.csv", 0, 0, p + 1 ) );
 }
 
-// port (xenon.7): Bot Warfare gives a bot a rank around the players' (normal distribution, so at a host of level 80
+// port: Bot Warfare gives a bot a rank around the players' (normal distribution, so at a host of level 80
 // nearly every bot is 70 to 80), a prestige from 0 to 11 with the same chance each, and a title and an emblem from
 // every row of the tables, the ones no player of that rank can have among them. This takes the place of those four.
-// Prestige: u*u spread over 0 to the game's highest prestige (port_prestige_icons: 20 on TU24). Capped at 10 in
-// xenon.15; prestige 11 to 20 work on TU24, so back to 20. 12 bots in 100 go straight to
+// Prestige: u*u spread over 0 to the game's highest prestige (port_prestige_icons: 20 on TU24).
+// 12 bots in 100 go straight to
 // the top (highest prestige, level 80). Level: prestige 0 from 15 to 80, a prestiged player anywhere from 1 to 80.
 // Called once per bot at the end of its connect frame; a few table lookups.
 port_set_identity()
@@ -475,15 +475,15 @@ port_checktraceforbone( eye, bone )
 }
 
 // port: Bot Warfare's target_loop, from gsc-tool's listing of the shipped Xbox script
-// (_bot_internal, target_loop), with one change: for a player the three conditions of "can be targeted" are tested in
+// (_bot_internal, target_loop), with one change: for a player the three conditions of "can be targeted" are checked in
 // the order field of view (or already tracked), smoke (or close), bone traces, where Bot Warfare tests the bone traces
 // first. The conditions have no side effects, so the result is the same; an enemy outside the field of view that is
 // not tracked costs no trace at all instead of up to six.
-// xenon.8 (bots_port_opt 1, CodXe botcandidates): the players looked at are those CodXe finds in the bot's view
+// With bots_port_opt 1 (CodXe botcandidates) the players looked at are those CodXe finds in the bot's view
 // cone (the same field-of-view test, made in the engine for all players at once), the players the bot already
 // tracks, and the target given for this frame, instead of every player. A player outside these three is neither
 // tracked nor in view, so Bot Warfare's loop did nothing with him (all its conditions fail and it continues). While
-// the bot uses a remote the field of view is not tested, and the loop runs over every player as before.
+// the bot uses a remote the field of view is not checked, and the loop runs over every player as before.
 port_target_loop()
 {
 	var_0 = self geteye();
@@ -747,8 +747,7 @@ port_list_add( var_0, var_1 )
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// port, xenon.5 (bots_port_perf 3): less script work per bot and server frame. Measured on the console with xenon.4
-// (Seatown, Team Deathmatch): about 1.7 ms of script time per bot and server frame, nearly none of it in traces.
+// port (bots_port_perf 3): less script work per bot and server frame. Nearly none of a bot's script time is traces.
 // Each living bot ran these every frame: the movement thread and the aim thread (each woken twice a frame, once more
 // at the end of the frame), a new look thread from the aim thread (five endons and a notify each time), the last
 // stand poll, and two polls of _bot_script that wait for a team or class change. Here:
@@ -766,9 +765,8 @@ port_list_add( var_0, var_1 )
 // - the vest box list (auditmodels, every frame for the level) is updated twice a second;
 // - bit 256 of bots_port_perf_mask only (port_init_lists, a test bit): the loadout lists Bot Warfare reads from the string
 //   tables at every bot join (card titles and icons, weapons, perks, attachments, unlock levels, killstreaks) are
-//   read at the first join of the map and kept. In xenon.5 this was part of level 3, with a level thread that read
-//   the lists at map start; on the console the server stopped for good at the first bot join, so xenon.6 takes it
-//   out of level 3 and drops the map-start reading.
+//   read at the first join of the map and kept. It is not part of level 3: read at map start, it stopped the
+//   server at the first bot join.
 // The results are the same as Bot Warfare's except where said above.
 // ---------------------------------------------------------------------------------------------------------------
 
@@ -777,7 +775,7 @@ port_list_add( var_0, var_1 )
 //   1 dobotmovement -> port_bot_thread    2 _id_62D9 folded into it (needs 1)    4 onlaststand folded into it (needs 1)
 //   8 bot_lookat -> port_bot_lookat       16 updatebones                         32 _bot_script teamwatch
 //   64 _bot_script classwatch             128 _bot auditmodels                   256 the loadout lists kept (twelve)
-// and two bits that change timing, off in 255 (xenon.6c; xenon.6b always had them):
+// and two bits that change timing, off in 255:
 //   512 the obstacle traces of the movement every second frame (needs 1)
 //   1024 the aim decisions of a bot with nothing to aim at every second frame (needs 1 and 2)
 // With 255 the replacements do the same work in the same frames as Bot Warfare, only with fewer thread wakes.
@@ -788,7 +786,7 @@ port_list_add( var_0, var_1 )
 // A bit whose replacement is refused (or that needs 1 without it) leaves Bot Warfare's own function running.
 port_init_perf3( var_0 )
 {
-	// Vectors made at run time: xenon.5 and xenon.6 wrote vector constants, which this script's compiler encodes
+	// Vectors made at run time: vector constants are avoided here, because this script's compiler encodes them
 	// differently from the shipped scripts (the byte before the three numbers); see the README, Fixes.
 	level.bw_port_v0 = port_vec( 0, 0, 0 );
 	level.bw_port_v25 = port_vec( 0, 0, 25 );
@@ -842,7 +840,7 @@ port_init_look_dvars()
 	level thread port_watch_dvars();
 }
 
-// bots_port_opt (xenon.8), see init().
+// bots_port_opt, see init().
 port_init_opt( var_0 )
 {
 	level.bw_port_native_targets = port_bit( var_0, 1 ) && level.bw_port_perf > 1;
@@ -1345,7 +1343,7 @@ port_auditmodels()
 	}
 }
 
-// bots_port_opt 2 (xenon.8): Bot Warfare's bot_lookat, which aim_loop starts as a new thread almost every server frame
+// bots_port_opt 2: Bot Warfare's bot_lookat, which aim_loop starts as a new thread almost every server frame
 // for every bot (a notify, five endons, then one step per frame with a wait until the next look ends it). Here
 // CodXe's botlookat does the same look: the same checks, the same maths, the first step now and the steps left after
 // the bot's next thinks, without a waiting script thread. The thread aim_loop starts ends at once. Without CodXe's
@@ -2064,9 +2062,8 @@ port_menu_values()
 }
 
 // The bot to kick as "< name >" like the other value rows (the name as the server has it, without the clan tag), or
-// "None" with no bots. Sent only when it changes. Earlier versions drew the name with setplayernamestring on the
-// element that showed "None" with settext (one element switched between two kinds of text); a console video showed
-// "None" with bots in the match. Plain text, one kind, as every other row.
+// "None" with no bots. Sent only when it changes. The name is plain text (settext), as on every other row:
+// one element that switches between settext and setplayernamestring can keep showing "None".
 port_menu_kickvalue( i )
 {
 	bot = self port_menu_kickbot();
@@ -2807,8 +2804,7 @@ port_menu_step( id, dir )
 // match is kicked again with the one-argument form Bot Warfare uses at the end of a match; if it is still there a
 // second later the feed says so in yellow instead of "Kicked". With a Fill lobby number that the kick takes the
 // lobby under, Bot Warfare's fill brings in a new bot about a second later and the count does not drop: the line
-// says so (2.4.1-XenonSE said it only for 6v6 and 9v9, so after a kick with Fill lobby 4, 6 or 8 it looked as if
-// nothing had happened).
+// says so for every Fill lobby setting.
 port_menu_kickone( bot )
 {
 	self endon( "disconnect" );
@@ -3335,9 +3331,9 @@ port_set_saved( name, value )
 	return true;
 }
 
-// bots_port_opt 8 (xenon.8): Bot Warfare's showoptionon (_menu), the loop of the open menu. Bot Warfare rebuilt all
-// options (addoptions: about 40 entries with their dvar values) and set every option text in every server frame
-// (0.9 to 2.5 ms of script per frame on the console). Here the texts are rebuilt in the first frame and then every
+// bots_port_opt 8: Bot Warfare's showoptionon (_menu), the loop of the open menu. Bot Warfare rebuilt all
+// options (addoptions: about 40 entries with their dvar values) and set every option text in every server frame.
+// Here the texts are rebuilt in the first frame and then every
 // fifth frame (four times a second); the controls and the blinking of the selected option stay every frame.
 port_showoptionon( var_0 )
 {

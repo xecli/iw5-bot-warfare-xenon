@@ -1,10 +1,10 @@
 # Fails when a compiled script of ours holds a vector constant (gsc-tool OP_GetVector).
 #
 # Why: the TU24 game decides whether a vector value lives in the bytecode or on its script heap by the byte just
-# before the three numbers (0x822B7A30, value type 4): non-zero means bytecode, zero means heap, and freeing it then
+# before the three numbers: non-zero means bytecode, zero means heap, and freeing it then
 # writes to the four bytes before. The shipped Bot Warfare scripts have 0x0F there; gsc-tool 1.4.10 (-s xb2) pads
 # with zeros, so a vector constant in a script we compile is freed as heap memory when its value is dropped. That
-# stopped the console's server at the first bot join with xenon.5 and xenon.6 (README, Fixes).
+# stopped the console's server at the first bot join in an early build (README, Fixes).
 # Write vectors from variables instead (port_vec in the entry script).
 #
 # Usage: python -I check_vectors.py <gsc-tool.exe> <compiled .gscbin> [...]

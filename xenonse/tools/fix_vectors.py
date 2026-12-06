@@ -1,11 +1,11 @@
 # Sets the flag byte before each vector constant of a compiled IW5 Xbox 360 script (.gscbin) to 0x0F.
 #
 # Why: the TU24 game keeps a vector constant ( x, y, z ) in the bytecode: opcode 0x0F (OP_GetVector), zero pad
-# bytes up to the next 4-byte boundary, then the three big-endian floats. Opcode 15 (0x822C1008) pushes a pointer
-# to the floats. When a vector value is released (0x822B7A30, value type 4) or copied (0x822B79A0) the game looks
+# bytes up to the next 4-byte boundary, then the three big-endian floats. Opcode 15 pushes a pointer
+# to the floats. When a vector value is released or copied the game looks
 # at the byte just before the floats: non-zero means "lives in the bytecode, leave it alone"; zero means "a vector
 # on the script heap", whose 16-bit count at pointer - 4 is lowered (or raised), and which is freed when that count
-# is 0 (0x822B2A30). The game's own compiler writes 0x0F in that byte; gsc-tool 1.4.10 (-s xb2) writes 0x00. So a
+# is 0. The game's own compiler writes 0x0F in that byte; gsc-tool 1.4.10 (-s xb2) writes 0x00. So a
 # vector constant in a script we compile makes the game write into the bytecode in front of it, or free bytecode
 # as heap memory: that stopped the console's server at the first bot join (an early build of this port, see the
 # README, Fixes). When the opcode itself sits right before the
@@ -86,7 +86,7 @@ def candidates(bc):
 def close(a, b):
     # a: floats read from the bytecode, b: the disassembly's printed constant. A printed 0 must be exactly 0:
     # a loose match let other bytes with tiny float values (e.g. 7.6e-06, 2.3e-39) pass as ( 0, 0, 0 )
-    # (rx_mapvote xenon.5, 2026-12-04; the --check step caught it).
+    # (the --check step caught it).
     return all((x == 0.0) if y == 0.0 else abs(x - y) <= 1e-3 * max(1.0, abs(x)) for x, y in zip(a, b))
 
 

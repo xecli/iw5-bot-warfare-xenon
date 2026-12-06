@@ -45,9 +45,9 @@ CodXe IW5 who want to play against or alongside bots.
 
 ## Requirements
 
-- An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary (not tested for this release).
+- An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit). Not tried on Xenia Canary yet.
 - Call of Duty: Modern Warfare 3 with **title update 24** (TU24).
-- [CodXe IW5](https://github.com/xecli/codxe) v1.0.0 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default).
+- [CodXe IW5](https://github.com/xecli/codxe) v1.0.0 or later, with the modules `usermaps`, `overrides`, `newscripts`, `gsc` and `bots` on (the default).
 
 **For Private Match and System Link** (the Split Screen menu has no room for bots). Never play public matches with it; signed in, use Private Match only. Read the [Xbox Live note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
 
@@ -57,14 +57,17 @@ CodXe IW5 who want to play against or alongside bots.
    [Releases page](https://github.com/xecli/iw5-bot-warfare-xenon/releases).
 2. Copy its `_codxe` folder onto `Hdd:\Games\Modern Warfare 3\` and let it merge. This makes
    `_codxe\games\iw5\mods\bot_warfare\` with `mod.ff` and `scriptdata\` (bot names, clan tags, waypoints).
-3. In `_codxe\games\iw5\codxe.json` load it as a base mod, so it stays loaded under any other mod:
-   `{"base_mods": ["bot_warfare"], "active_mod": ""}` (or `{"active_mod": "bot_warfare"}` on its own).
+3. In `_codxe\games\iw5\codxe.json` add it to `base_mods`, so it stays loaded next to any other mod:
+   `{"base_mods": ["bot_warfare"]}`. Up to four base mods load at once.
 4. Start multiplayer again. In a match the host presses **d-pad down** for the bot menu.
 
-A match starts without bots; the host adds them from the menu. If Bot Warfare 2.4.1-xenon is installed, delete its `bot_warfare` folder first (in `_codxe\mods\` or
-`_codxe\games\iw5\mods\`); do not copy the new files over it, or its old start-up scripts load too.
-To install from this repository instead, copy `xenonse/package/mod.ff` and the `scriptdata` folder
-into the same mod folder.
+A match starts without bots; the host adds them from the menu.
+
+If the older 2.4.1-xenon port is installed, delete its `bot_warfare` folder first (in `_codxe\mods\` or
+`_codxe\games\iw5\mods\`). Do not copy the new files over it, or its old start-up scripts load too.
+
+To install from this repository instead, copy `xenonse/package/mod.ff` and the `scriptdata` folder into the same
+mod folder.
 
 ## Features
 
@@ -102,15 +105,15 @@ Two controller-friendly pages: add and kick bots, presets, fill lobby up to 9v9,
 
 ### Performance
 
-Bots cost less frame time than in 2.4.1-xenon: a console hosting 17 bots runs at 60 fps on average. The bots'
+Bots cost less frame time than in the older port: a console hosting 17 bots runs at 60 fps on average. The bots'
 decisions stay Bot Warfare's. `bots_port_perf 0` turns the changes off. Details: [Dvars](#dvars),
 [docs/advanced.md](docs/advanced.md).
 
 ### Runs as a base mod
 
-Bot Warfare starts from one entry script, `scripts/bot_warfare`, that CodXe IW5 runs at every map start, with Bot
-Warfare's scripts in the same `mod.ff`; it runs as a base mod under game mode mods such as the
-[IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection). [Fixes](#fixes)
+Bot Warfare loads as a base mod, so it runs next to game mode mods such as the
+[IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection). It starts from one entry script,
+`scripts/bot_warfare`, that CodXe IW5 runs at every map start.
 
 ## Controls
 
@@ -188,27 +191,24 @@ The `bots_port_opt` bits are in [docs/advanced.md](docs/advanced.md).
 
 ## Fixes
 
-Compared with Bot Warfare 2.4.1 and the first Xbox port 2.4.1-xenon: start-up on current CodXe IW5, the server stop at
-the first bot join, names, ranks and clan tags, the full-lobby message, readable menu and feed lines, script time,
-and maps without waypoints.
+Compared with Bot Warfare 2.4.1 and the first Xbox 360 port: start-up on current CodXe IW5, the server stop at the
+first bot join, names, ranks and clan tags, the full-lobby message, readable menu and feed lines, script time, and
+maps without waypoints.
 
 <details>
 <summary>All fixes (symptom, cause and fix)</summary>
 
-- **Menu rows went blank in the Contrast theme.** After a change of page (main page to More settings and back), the
-  row that had been selected kept the selected text colour, which is black in the Contrast theme, until the cursor
-  passed over it. Now every row is painted again when the page changes. Tested on a console.
-- **Bots came back in the next match.** Bot Warfare sets `bots_manage_add` to the bot count at intermission, and a
-  dvar set by script keeps its value until the game is closed. This suits a server's map rotation but not a console
-  lobby. Now the entry script sets `bots_manage_add` to 0 at every map start unless `bots_port_carry` is 1. Fill lobby
-  (`bots_manage_fill`) still keeps its count. Tested on a console.
-- **Start-up broke on current CodXe IW5.** The old port started from a larger copy of the stock callback script and
-  loose script files, which did not start on current CodXe IW5. Now `scripts/bot_warfare` in `mod.ff` is a
-  new script CodXe IW5 starts at every map start, and Bot Warfare's scripts are script files in the same `mod.ff`.
-- **The server stopped for good at the first bot join.** Vector constants such as
-  `( 0, 0, 50 )` compiled by gsc-tool 1.4.10 (`-s xb2`) have a zero byte before their numbers, which the game takes
-  for a heap value and frees. The entry script makes vectors from variables, and the build fails on any vector
-  constant (`xenonse/tools/check_vectors.py`, `xenonse/tools/fix_vectors.py --check`).
+- **Menu rows went blank in the Contrast theme.** After a change of page the row that had been selected kept the
+  selected text colour, which is black in that theme. Now every row is painted again when the page changes.
+- **Bots came back in the next match.** Bot Warfare keeps the bot count for the next map, which suits a server's
+  map rotation but not a console lobby. Now the count is cleared at every map start unless `bots_port_carry` is 1.
+  Fill lobby still keeps its count.
+- **Start-up broke on current CodXe IW5.** The older port started from a copy of the stock callback script and loose
+  script files. Now `scripts/bot_warfare` in `mod.ff` is a new script CodXe IW5 starts at every map start, with Bot
+  Warfare's scripts in the same `mod.ff`.
+- **The server stopped for good at the first bot join.** gsc-tool 1.4.10 compiles vector constants such as
+  `( 0, 0, 50 )` in a way the game frees by mistake. The entry script makes vectors from variables, and the build
+  fails on any vector constant.
 - **Every bot named `bota` ... `botq`, the same order every launch.** 300 gamertag-style names, starting at a random
   place each launch.
 - **Bots showed the rank of an empty profile on the scoreboard; every bot had the first player's prestige; ranks,
@@ -230,7 +230,7 @@ and maps without waypoints.
   or 8, Bot Warfare brings in a new bot about a second after a kick, so the count did not drop. Now the row shows
   `< name >` as plain text; `Confirm kick` checks half a second later that the bot has left, kicks it again if not,
   and says `Could not kick <name>` if it is still there. With a fill number set, the feed says the fill brings in a
-  new bot. `Remove all bots` is unchanged. 2.4.1-XenonSE; tested on a console.
+  new bot.
 
 </details>
 
@@ -244,18 +244,16 @@ base mods and bot functions.
 
 ## Known limits
 
-- Needs CodXe IW5 on MW3 with title update 24. Other title updates and single player are not supported. Xenia Canary
-  was not tested for this release.
+- Needs CodXe IW5 on MW3 with title update 24, multiplayer only. Not tried on Xenia Canary yet.
 - Up to 18 players, bots included, so at most 17 bots with one human.
 - Bot Warfare takes one of CodXe IW5's four base mod slots. It fits easily in the script memory CodXe IW5 allows, and its
   entry script, `scripts/bot_warfare`, is one of the 64 new scripts that all loaded mods share.
 - Bots navigate only on maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On any
   other map bots fight what they see but do not move around the map; the feed says so.
 - Bots do not appear in the pre-game lobby. Bots added there join when the match starts again.
-- A match holds at most 4704 materials. With Bot Warfare and the CodXe IW5 menu fonts loaded, the largest stock maps
-  leave room for about 20 more materials. CodXe IW5 refuses a
-  lobby start that would go over the limit.
-- Bot Warfare's scripts are the compiled scripts of 2.4.1-xenon, unchanged (`xenonse/xenon-bin`). The sources under
+- The game has a fixed limit of materials per match. With Bot Warfare and the CodXe IW5 menu fonts loaded, the
+  largest stock maps are close to it, and CodXe IW5 refuses a lobby start that would go over.
+- Bot Warfare's scripts are the compiled scripts of the older port, unchanged (`xenonse/xenon-bin`). The sources under
   `maps/mp/bots` use the PC names of stock functions and do not compile to the same scripts for the Xbox 360.
 - The waypoint editor is in the package (off unless `bots_main_debug` is set); its keys are PC keys.
 - `Humans vs bots` moves players who are on the wrong team; a team change in the middle of a life kills, as the
@@ -293,11 +291,11 @@ the console folder together in `xenonse/out/mods/bot_warfare/`.
 
 - `scripts/bot_warfare.gsc`: the entry script (start-up, CodXe IW5 adapter, menu, names and ranks, performance).
 - `maps/mp/bots/`: Bot Warfare's sources, unchanged; `scriptdata/`: bot names, clan tags, waypoints.
-- `xenonse/build.sh`, `xenonse/tools/`: the build and its checks; `xenonse/xenon-bin/`: the compiled scripts of 2.4.1-xenon.
+- `xenonse/build.sh`, `xenonse/tools/`: the build and its checks; `xenonse/xenon-bin/`: the compiled scripts of the older port.
 - `xenonse/zone_source/mod.zone`: the zone that becomes `xenonse/package/mod.ff`.
 
-The start-up scripts of 2.4.1-xenon (`maps/mp/gametypes/_callbacksetup.gsc` and the four `scripts/mp/bots*.gsc`)
-are folded into `scripts/bot_warfare.gsc`; they are in the history of this repository and of 2.4.1-xenon.
+The start-up scripts of the older port (`maps/mp/gametypes/_callbacksetup.gsc` and the four `scripts/mp/bots*.gsc`)
+are folded into `scripts/bot_warfare.gsc`; they are in the history of this repository.
 
 ## Changelog
 
@@ -336,14 +334,14 @@ If you'd like to support development, you can do so on Patreon: https://www.patr
 
 This repository is a fork of [codxenon/iw5-bot-warfare-xenon](https://github.com/codxenon/iw5-bot-warfare-xenon), the
 first Xbox 360 port, which is itself based on [ineedbots/iw5_bot_warfare](https://github.com/ineedbots/iw5_bot_warfare).
-Upstream provides the bots themselves and the CoD Xe adapter of 2.4.1-xenon; this fork adds the changes listed above.
+Upstream provides the bots themselves and the CoD Xe adapter; this fork adds the changes listed above.
 
 1. **Bot Warfare** by **INeedGames / INeedBots**: https://github.com/ineedbots/iw5_bot_warfare. All credit for the
    bot scripts goes to them and to the people their README names: the Plutonium team, the CoD4x team, tinkie101,
    the PeZBot team, apdonato, Ability, Salvation, Xensik (gsc-tool), and the waypoint creators FragsAreUs, Aesirix,
    EpikIzCool, doa3, ghostwulf, LeRutY and GaryTheNoTrashCougar.
 2. **The first Xbox 360 port, 2.4.1-xenon**, by **Michael Oliver (codxenon)**:
-   https://github.com/codxenon/iw5-bot-warfare-xenon. It moved Bot Warfare onto CoD Xe (the CoD Xe adapter, console
+   [codxenon/iw5-bot-warfare-xenon](https://github.com/codxenon/iw5-bot-warfare-xenon). It moved Bot Warfare onto CoD Xe (the CoD Xe adapter, console
    menu controls, native blur, bot names from a file, configurable awareness, bots kept between games).
 3. **2.4.1-XenonSE** by XeCLI.
 

@@ -1,6 +1,6 @@
 # Writes scriptdata/clantags.txt: 300 clan tags for the bots (CodXe gives about 3 in 4 bots one, see README).
 #
-# Rules of the game (Modern Warfare 3 TU24, read in the executable, see README "Clan tags"):
+# Rules of the game (Modern Warfare 3 TU24, read in the executable):
 # - at most 4 characters (the clan tag keyboard takes 5 with the closing zero; the server keeps 4: I_strncpyz 5);
 # - not allowed in a tag: ^ { } @ and characters the game cannot show; tags whose text without spaces is IW, 1W,
 #   lW or lw are kept for the developers;
@@ -8,9 +8,7 @@
 # - the userinfo string cannot carry \ " ; (CodXe drops them).
 # Every tag is checked against these rules below.
 #
-# Sources. The aim was tags people ask for or share on Reddit and similar forums. Reddit could not be read from
-# here (www.reddit.com and old.reddit.com refused automated requests, and web searches limited to reddit.com gave no
-# Reddit pages), so the tags come from these public pages instead:
+# Sources. The tags come from these public pages:
 # - SOURCE_TEAMS: tags of real Call of Duty teams and clans named on
 #     https://en.wikipedia.org/wiki/Call_of_Duty_Championship (team names, written the way their tags are shown)
 #     https://steamcommunity.com/groups/clan_tag/comments ([VSS], [TAG])
