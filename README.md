@@ -55,7 +55,7 @@ players can join a System Link game or a Private Match.
 
 > [!WARNING]
 > Never play public matches with it; signed in, use Private Match only. Read the
-> [Xbox Live note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
+> [Xbox Live note](https://github.com/xecli/codxe/tree/iw5#xbox-live) in the CodXe IW5 README before you sign in.
 
 ## Install
 
