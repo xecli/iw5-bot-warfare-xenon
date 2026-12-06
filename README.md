@@ -45,11 +45,9 @@ CodXe IW5 who want to play against or alongside bots.
 
 ## Requirements
 
-| | |
-|---|---|
-| Console | An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary (Xenia Canary was not tested for this release) |
-| Game | Call of Duty: Modern Warfare 3 with **title update 24** (TU24) |
-| Plugin | [CodXe IW5](https://github.com/xecli/codxe) v1.0.0 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default) |
+- An Xbox 360 that runs unsigned code (RGH, JTAG or a development kit), or Xenia Canary (not tested for this release).
+- Call of Duty: Modern Warfare 3 with **title update 24** (TU24).
+- [CodXe IW5](https://github.com/xecli/codxe) v1.0.0 or later, with its `newscripts`, `gsc`, `bots`, `usermaps` and `overrides` modules on (the default).
 
 **For Private Match and System Link** (the Split Screen menu has no room for bots). Never play public matches with it; signed in, use Private Match only. Read the [Xbox Live note](https://github.com/xecli/codxe#xbox-live) in the CodXe IW5 README before you sign in.
 
@@ -77,13 +75,10 @@ Bot Warfare's bots with realistic names, clan tags, ranks and emblems, and waypo
 <details>
 <summary>Bot features</summary>
 
-| Feature | Details |
-|---|---|
-| Bot Warfare's bots | Bots pick classes, follow waypoints, fight, play the objectives, use kill streaks, camp and throw grenades, as in Bot Warfare 2.4.1. [README.bot-warfare.md](README.bot-warfare.md) |
-| Realistic names | 300 gamertag-style names from `scriptdata/botnames.txt`, starting at a random place each launch. [Fixes](#fixes) |
-| Clan tags | About 3 bots in 4 get a clan tag from `scriptdata/clantags.txt`. [Fixes](#fixes) |
-| Ranks and emblems | Rank, prestige (0 to 20), title and emblem per bot, spread like a real lobby's and allowed for its rank (`bots_port_identity`). [Dvars](#dvars) |
-| Waypoints | 42 maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On other maps bots fight what they see, and the feed says the map has no waypoints. [Known limits](#known-limits) |
+- Bots pick classes, follow waypoints, fight, play the objectives, use kill streaks, camp and throw grenades, as in Bot Warfare 2.4.1 ([README.bot-warfare.md](README.bot-warfare.md)).
+- 300 gamertag-style names from `scriptdata/botnames.txt`; about 3 bots in 4 get a clan tag from `scriptdata/clantags.txt`.
+- Rank, prestige (0 to 20), title and emblem per bot, spread like a real lobby's (`bots_port_identity`).
+- Waypoints for 42 maps: the disc and DLC maps and a few others. On other maps bots fight what they see, and the feed says the map has no waypoints.
 
 </details>
 
@@ -94,17 +89,14 @@ Two controller-friendly pages: add and kick bots, presets, fill lobby up to 9v9,
 <details>
 <summary>Menu features</summary>
 
-| Feature | Details |
-|---|---|
-| Two pages | **Bot Warfare** (add, kick, presets, difficulty, fill lobby, teams) and **More settings** (bot team, behaviour, reaction speed, freeze, names, theme, save). [Menu rows](#menu-rows) |
-| Controller-friendly | D-pad down opens, LT / RT move, d-pad left / right change values, A chooses; the buttons are shown at the bottom of the panel. [Controls](#controls) |
-| Add bots | `Add bots < N >` adds 1 to 17 bots from one row, or says `Lobby full (n/max)`. [Menu rows](#menu-rows) |
-| Presets | Casual (Easy, no camping, no grenades, slow reactions), Normal, Sweaty (Expert, camping, grenades, fast reactions). [Menu rows](#menu-rows) |
-| Fill lobby | Off, 4, 6, 8, **6v6** and **9v9**; humans vs bots and rebalance teams for team modes. [Menu rows](#menu-rows) |
-| Kick a chosen bot | Pick a bot by name and confirm, or remove all bots. [Menu rows](#menu-rows) |
-| Themes | Dark, `CodXe`, Blue and Contrast (`bots_menu_theme`). [Dvars](#dvars) |
-| Save as default | Writes the current settings to `scriptdata\bw_defaults.txt`, read at the first map of every launch. [Menu rows](#menu-rows) |
-| Clear feedback | Green feed lines for done, yellow for refused or warnings. [Fixes](#fixes) |
+- Two pages: **Bot Warfare** (add, kick, presets, difficulty, fill lobby, teams) and **More settings** (bot team, behaviour, reaction speed, freeze, names, theme, save). See [Menu rows](#menu-rows) and [Controls](#controls).
+- `Add bots < N >` adds 1 to 17 bots from one row, or says `Lobby full (n/max)`.
+- Presets: Casual (Easy, no camping, no grenades, slow reactions), Normal and Sweaty (Expert, camping, grenades, fast reactions).
+- Fill lobby: Off, 4, 6, 8, **6v6** and **9v9**; humans vs bots and rebalance teams for team modes.
+- Kick a bot you pick by name, or remove all bots.
+- Themes: Dark, `CodXe`, Blue and Contrast (`bots_menu_theme`).
+- Save as default writes the settings to `scriptdata\bw_defaults.txt`, read at the first map of every launch.
+- Green feed lines for done, yellow for refused or warnings.
 
 </details>
 
@@ -124,12 +116,10 @@ Warfare's scripts in the same `mod.ff`; it runs as a base mod under game mode mo
 
 Host only, in a match:
 
-| Button | Action |
-|---|---|
-| D-pad down | open the menu; on `More settings`: back to the first page; on the first page: close |
-| LT / RT | previous / next row (the list wraps round) |
-| D-pad left / right | previous / next value of the row (wrapping; On/Off rows switch either way); only while the menu is open |
-| A | choose: run the row, or step its value to the next one (as d-pad right); on `Add bots` add the N bots shown |
+- **D-pad down**: open the menu; on `More settings`, back to the first page; on the first page, close.
+- **LT / RT**: previous / next row (the list wraps round).
+- **D-pad left / right**: previous / next value of the row, only while the menu is open.
+- **A**: run the row, or step its value to the next one; on `Add bots`, add the N bots shown.
 
 D-pad up is not used. Rows that d-pad left/right change show their value as `< value >` (`Kick a bot` too: `< name >`,
 or `None` with no bots).
@@ -148,25 +138,21 @@ Ten rows on the **Bot Warfare** page and eleven on **More settings**.
 <details>
 <summary>All menu rows</summary>
 
-| Page | Row | D-pad left / right; A does |
-|---|---|---|
-| Bot Warfare | `Add bots < N >` | left/right: N from 1 to 17; A: adds N bots (what fits; `Lobby full (n/max)` when none fits) |
-| | `Kick a bot < name >` | left/right: the previous / next bot; A: the next bot |
-| | `Confirm kick` | kicks the bot shown |
-| | `Remove all bots` | kicks every bot; turns `Fill lobby` off |
-| | `Preset` | Casual, Normal, Sweaty |
-| | `Difficulty` | Mixed, Easy, Normal, Hard, Expert |
-| | `Fill lobby` | Off, 4, 6, 8, 6v6, 9v9 |
-| | `Humans vs bots` | On / Off (team modes) |
-| | `Rebalance teams now` | moves bots until the teams are even (team modes) |
-| | `More settings` | second page |
-| More settings | `Bot team` | Auto, Allies, Axis (greyed with 6v6, 9v9 or humans vs bots) |
-| | `Killstreaks`, `Objectives`, `Camping`, `Grenades`, `Good classes only` | On / Off |
-| | `Reaction speed` | Fastest, Fast, Normal, Slow, Slowest |
-| | `Freeze bots` | On / Off |
-| | `Names and clan tags` | On / Off (for bots that join afterwards) |
-| | `Theme` | Dark, `CodXe`, Blue, Contrast |
-| | `Save as default` | writes `scriptdata\bw_defaults.txt` |
+**Bot Warfare** page:
+
+- `Add bots < N >`: left/right sets N from 1 to 17; A adds N bots (what fits).
+- `Kick a bot < name >` picks a bot; `Confirm kick` kicks it; `Remove all bots` kicks every bot and turns `Fill lobby` off.
+- `Preset` (Casual, Normal, Sweaty), `Difficulty` (Mixed, Easy, Normal, Hard, Expert), `Fill lobby` (Off, 4, 6, 8, 6v6, 9v9).
+- `Humans vs bots` (On / Off) and `Rebalance teams now` (moves bots until the teams are even), for team modes.
+- `More settings` opens the second page.
+
+**More settings** page:
+
+- `Bot team`: Auto, Allies, Axis (greyed with 6v6, 9v9 or humans vs bots).
+- `Killstreaks`, `Objectives`, `Camping`, `Grenades`, `Good classes only`, `Freeze bots`: On / Off.
+- `Reaction speed`: Fastest, Fast, Normal, Slow, Slowest.
+- `Names and clan tags`: On / Off, for bots that join afterwards.
+- `Theme`: Dark, `CodXe`, Blue, Contrast. `Save as default` writes `scriptdata\bw_defaults.txt`.
 
 </details>
 
@@ -183,20 +169,18 @@ The port's own (Bot Warfare's are listed in [README.bot-warfare.md](README.bot-w
 <details>
 <summary>All XenonSE dvars</summary>
 
-| Dvar | Default | Meaning |
-|---|---|---|
-| `bots_port_menu` | 1 | 1 the XenonSE menu, 0 Bot Warfare's own (read at map start) |
-| `bots_menu_theme` | 0 | 0 Dark, 1 `CodXe`, 2 Blue, 3 Contrast |
-| `bots_port_addn` | 1 | the number `Add bots` adds (1-17) |
-| `bots_port_fill` | 0 | Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9 (the menu applies it to Bot Warfare's `bots_manage_fill`, `bots_manage_fill_mode`, `bots_manage_fill_kick`, `bots_team` and `bots_team_force`) |
-| `bots_port_hvb` | 0 | 1 humans vs bots |
-| `bots_port_freeze` | 0 | 1 bots held still |
-| `bots_port_carry` | 0 | 0 bots added with Add bots stay in their match only; 1 Bot Warfare's carry-over of the bots to the next match |
-| `bots_port_names` | 1 | 1 names from `botnames.txt` and clan tags; 0 plain names, no tags |
-| `bots_port_identity` | 1 | 1 ranks, prestige, titles and emblems spread like a real lobby's; 0 Bot Warfare's |
-| `bots_port_perf` | 2 | 0 Bot Warfare as shipped; 1 the target thread spread over the server frames; 2 and the cheap checks first; 3 is for testing only. Read at map start |
-| `bots_port_opt` | 223 | with `bots_port_perf` 1 or more, which performance changes are on, one bit each ([the bits](docs/advanced.md#bots_port_opt-bits)) |
-| `bots_loadout_prestige` | -2 | random prestige for the weapons pick (Bot Warfare's default gives every bot the first player's) |
+- `bots_port_menu` (default 1): 1 the XenonSE menu, 0 Bot Warfare's own (read at map start).
+- `bots_menu_theme` (default 0): 0 Dark, 1 `CodXe`, 2 Blue, 3 Contrast.
+- `bots_port_addn` (default 1): the number `Add bots` adds (1-17).
+- `bots_port_fill` (default 0): Fill lobby: 0 Off, 1 4, 2 6, 3 8, 4 6v6, 5 9v9.
+- `bots_port_hvb` (default 0): 1 humans vs bots.
+- `bots_port_freeze` (default 0): 1 bots held still.
+- `bots_port_carry` (default 0): 1 carries bots added with Add bots over to the next match.
+- `bots_port_names` (default 1): 1 names from `botnames.txt` and clan tags; 0 plain names.
+- `bots_port_identity` (default 1): 1 ranks, prestige, titles and emblems like a real lobby's; 0 Bot Warfare's.
+- `bots_port_perf` (default 2): 0 Bot Warfare as shipped; 1 the target thread spread over server frames; 2 also the cheap checks first; 3 for testing only. Read at map start.
+- `bots_port_opt` (default 223): which performance changes are on, one bit each ([the bits](docs/advanced.md#bots_port_opt-bits)).
+- `bots_loadout_prestige` (default -2): random prestige for the weapons pick.
 
 </details>
 
@@ -252,19 +236,18 @@ and maps without waypoints.
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
-| This README | Install, features, [controls](#controls), [menu rows](#menu-rows), [dvars](#dvars), [fixes](#fixes), [changelog](#changelog) |
-| [docs/advanced.md](docs/advanced.md) | The `bots_port_opt` performance bits |
-| [README.bot-warfare.md](README.bot-warfare.md) | The original Bot Warfare README as in 2.4.1-xenon: the full list of `bots_*` dvars and the waypoint editor |
-| [CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v1.0.0/docs/iw5.md) | Mod folders, base mods, bot functions and the material planner |
+This README covers install, features, [controls](#controls), [menu rows](#menu-rows), [dvars](#dvars),
+[fixes](#fixes) and the [changelog](#changelog). [docs/advanced.md](docs/advanced.md) has the `bots_port_opt` bits,
+[README.bot-warfare.md](README.bot-warfare.md) the original Bot Warfare README (all `bots_*` dvars, the waypoint
+editor), and the [CodXe IW5 documentation](https://github.com/xecli/codxe/blob/iw5-v1.0.0/docs/iw5.md) mod folders,
+base mods and bot functions.
 
 ## Known limits
 
 - Needs CodXe IW5 on MW3 with title update 24. Other title updates and single player are not supported. Xenia Canary
   was not tested for this release.
 - Up to 18 players, bots included, so at most 17 bots with one human.
-- Bot Warfare takes one of CodXe IW5's four base mod slots. Its `mod.ff` takes a 64 KB share of script memory, and its
+- Bot Warfare takes one of CodXe IW5's four base mod slots. It fits easily in the script memory CodXe IW5 allows, and its
   entry script, `scripts/bot_warfare`, is one of the 64 new scripts that all loaded mods share.
 - Bots navigate only on maps with waypoints: the disc and DLC maps and a few others (`scriptdata/waypoints`). On any
   other map bots fight what they see but do not move around the map; the feed says so.
@@ -308,16 +291,10 @@ the console folder together in `xenonse/out/mods/bot_warfare/`.
 
 ### Repository layout
 
-| Path | What it is |
-|---|---|
-| `scripts/bot_warfare.gsc` | the entry script: start-up, CodXe IW5 adapter, menu, names and ranks, performance changes |
-| `maps/mp/bots/` | Bot Warfare's sources, unchanged |
-| `scriptdata/` | bot names, clan tags, waypoints |
-| `xenonse/build.sh`, `xenonse/tools/` | the build and its checks; `make_clantags.py` writes `clantags.txt` |
-| `xenonse/xenon-bin/` | Bot Warfare's compiled scripts of 2.4.1-xenon, with SHA-256 sums |
-| `xenonse/zone_source/mod.zone` | the zone that becomes `mod.ff` |
-| `xenonse/package/mod.ff` | the built mod |
-| `README.bot-warfare.md` | Bot Warfare's README as in 2.4.1-xenon |
+- `scripts/bot_warfare.gsc`: the entry script (start-up, CodXe IW5 adapter, menu, names and ranks, performance).
+- `maps/mp/bots/`: Bot Warfare's sources, unchanged; `scriptdata/`: bot names, clan tags, waypoints.
+- `xenonse/build.sh`, `xenonse/tools/`: the build and its checks; `xenonse/xenon-bin/`: the compiled scripts of 2.4.1-xenon.
+- `xenonse/zone_source/mod.zone`: the zone that becomes `xenonse/package/mod.ff`.
 
 The start-up scripts of 2.4.1-xenon (`maps/mp/gametypes/_callbacksetup.gsc` and the four `scripts/mp/bots*.gsc`)
 are folded into `scripts/bot_warfare.gsc`; they are in the history of this repository and of 2.4.1-xenon.
@@ -344,13 +321,10 @@ are folded into `scripts/bot_warfare.gsc`; they are in the history of this repos
 
 ## MW3 Xbox 360 projects
 
-| Project | What it is |
-|---|---|
-| [CodXe IW5](https://github.com/xecli/codxe) | The plugin that loads custom maps and mods in MW3 multiplayer on the Xbox 360 |
-| [OpenAssetTools IW5 Xbox 360](https://github.com/xecli/OpenAssetTools) | Tools that dump and build MW3 Xbox 360 fastfiles for mods and maps |
-| [Starter Pack](https://github.com/xecli/codxe/releases) | Menu theme, fonts, Global Thermonuclear War, two test rooms and 20 example mods (one per mod type) with source; a zip on the CodXe IW5 release |
-| [Bot Warfare 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon) | Bots with a host menu made for a TV and a controller |
-| [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection) | 34 Plutonium IW5 scripts by Resxt, ported to the Xbox 360 |
+- [CodXe IW5](https://github.com/xecli/codxe): the plugin that loads custom maps and mods in MW3 multiplayer on the Xbox 360.
+- [OpenAssetTools IW5 Xbox 360](https://github.com/xecli/OpenAssetTools): tools that dump and build MW3 Xbox 360 fastfiles.
+- [Starter Pack](https://github.com/xecli/codxe/releases): menu theme, fonts, Global Thermonuclear War, two test rooms and 20 example mods with source.
+- [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection): 34 Plutonium IW5 scripts by Resxt, ported to the Xbox 360.
 
 Modding guide for all of them: [xecli.github.io/OpenAssetTools](https://xecli.github.io/OpenAssetTools/).
 
