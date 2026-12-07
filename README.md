@@ -116,7 +116,7 @@ Every row is described in [docs/menu.md](docs/menu.md).
   see but do not move around the map, and the message feed says so.
 - **Smooth hosting.** A console hosting 17 bots runs at 60 fps on average.
 - **Works next to other mods.** Bot Warfare loads as a base mod, so it stays loaded under game modes from the
-  [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection). The two menus use different
+  [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports). The two menus use different
   buttons.
 
 ## Good to know
@@ -175,11 +175,11 @@ The original Bot Warfare README, as it is in 2.4.1-xenon, is kept as [README.bot
 - [CodXe IW5](https://github.com/xecli/codxe/tree/iw5): the plugin. Install it first.
 - [Starter Pack](https://github.com/xecli/iw5-xbox-starter-pack): menu theme, fonts, Global Thermonuclear War, a test
   room and 28 example mods with source.
-- [Bot Warfare SE 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon) (this repository): bots, with a host menu
-  made for a TV and a controller.
-- [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection): game modes and gameplay scripts,
+- [Bot Warfare SE 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon/tree/xenonse) (this repository):
+  bots, with a host menu made for a TV and a controller.
+- [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection/tree/xbox-ports): game modes and gameplay scripts,
   ported from Resxt's Plutonium scripts.
-- [OpenAssetTools IW5 Xbox 360](https://github.com/xecli/OpenAssetTools): the PC tools that build fastfiles and
+- [OpenAssetTools IW5 Xbox 360](https://github.com/xecli/OpenAssetTools/tree/iw5-xenon): the PC tools that build fastfiles and
   assets. Its guide is at [xecli.github.io/OpenAssetTools](https://xecli.github.io/OpenAssetTools/).
 
 ## Licence

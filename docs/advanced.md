@@ -58,7 +58,7 @@ bot_warfare\
   launch. Clan tags have at most 4 characters, and the `# percent 75` line sets how many bots in a hundred get one.
 - A map has waypoints when `waypoints\<map>_wp.csv` exists. The package has them for 42 maps. Another mod can bring
   waypoints for more maps from its own `scriptdata\waypoints\` folder: the Starter Pack's `cx_waypoints` does this
-  for its two test rooms.
+  for its test room, mp_testroom.
 - The waypoint editor of Bot Warfare is in the package, off unless `bots_main_debug` is set. Its keys are PC keys.
 
 ## How it loads
