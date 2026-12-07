@@ -3,7 +3,7 @@
 # - compiles scripts/bot_warfare.gsc (the entry script) with gsc-tool 1.4.10 (-m comp -g iw5 -s xb2);
 # - takes Bot Warfare's own scripts as the compiled scripts of the 2.4.1-xenon port (xenonse/xenon-bin, unchanged,
 #   checked against SHA256SUMS.txt);
-# - checks that the compiled entry script has no vector constant (tools/check_vectors.py, tools/fix_vectors.py
+# - checks that every vector constant of the compiled entry script has its flag byte set (tools/fix_vectors.py
 #   --check; see the README, Fixes);
 # - links all of them into mod.ff with the OpenAssetTools Linker (game IW5Xenon) and checks the Unlinker's listing;
 # - writes xenonse/package/mod.ff and a folder ready to copy to the console, xenonse/out/mods/bot_warfare
@@ -24,7 +24,6 @@ cp $R/scripts/$M.gsc $O/comp/scripts/
 (cd $O/comp && "$G" -m comp -g iw5 -s xb2 scripts/$M.gsc) > $O/gsc-tool.log 2>&1
 if grep -q 'ERROR' $O/gsc-tool.log; then grep 'ERROR' $O/gsc-tool.log; exit 1; fi
 cp $O/comp/compiled/iw5/$M.gscbin $O/assets/scripts/$M.gscbin
-python -I $X/tools/check_vectors.py "$G" $O/assets/scripts/$M.gscbin
 python -I $X/tools/fix_vectors.py --check "$G" $O/assets/scripts/$M.gscbin
 cp -r $X/xenon-bin/maps $O/assets/
 "$B/Linker.exe" --log-file $O/linker.log --base-folder $O/assets --asset-search-path $O/assets \
@@ -38,4 +37,3 @@ cp $O/zone/mod.ff $X/package/mod.ff
 cp $O/zone/mod.ff $O/mods/$M/mod.ff
 cp $R/scriptdata/botnames.txt $R/scriptdata/clantags.txt $O/mods/$M/scriptdata/
 cp $R/scriptdata/waypoints/*_wp.csv $O/mods/$M/scriptdata/waypoints/
-python -I $X/tools/sizes.py $O/assets $X/package/mod.ff

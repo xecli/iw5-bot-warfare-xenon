@@ -11,7 +11,7 @@
 # README, Fixes). When the opcode itself sits right before the
 # floats (no pad) the byte is already 0x0F and nothing changes.
 #
-# How the constants are found: as in check_vectors.py next to this file, gsc-tool disassembles the script and its
+# How the constants are found: gsc-tool disassembles the script and its
 # OP_GetVector lines give the constants and their values in bytecode order. The bytecode is then scanned for
 # "0x0F, zero pad to the 4-byte boundary, three floats" and the disassembled constants are matched to those places
 # in order, by value. Only pad bytes are changed: the game and gsc-tool skip the pad when they read the floats.
