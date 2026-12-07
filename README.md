@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/header.jpg" width="888" alt="Bot Warfare 2.4.1-XenonSE: bots for Modern Warfare 3 on Xbox 360"></p>
+<p align="center"><img src="docs/images/header.jpg" width="888" alt="Bot Warfare SE 2.4.1-XenonSE: bots for Modern Warfare 3 on Xbox 360"></p>
 
 <p align="center">
   <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-blue" alt="Release 2.4.1-XenonSE"></a>
@@ -12,7 +12,7 @@
   <a href="https://x.com/saveeditors"><img src="docs/images/button-x.svg" width="250" height="40" alt="Follow us on X: @saveeditors"></a>
 </p>
 
-<h1 align="center">Bot Warfare 2.4.1-XenonSE for MW3 Xbox 360</h1>
+<h1 align="center">Bot Warfare SE for MW3 Xbox 360</h1>
 
 <p align="center">
   Bots for Modern Warfare 3 multiplayer on the Xbox 360, with a host menu built for a TV and a controller.
@@ -25,15 +25,16 @@
   <a href="#support"><b>Support</b></a> ·
   <a href="#credits-and-upstream"><b>Credits</b></a>
   <br>
-  <sub>Release: Bot Warfare 2.4.1-XenonSE for CodXe IW5 v1.0.0 (Modern Warfare 3, Xbox 360, TU24)</sub>
+  <sub>Release: Bot Warfare SE 2.4.1-XenonSE for CodXe IW5 v1.0.0 (Modern Warfare 3, Xbox 360, TU24)</sub>
 </p>
 
 Computer-controlled players for Call of Duty: Modern Warfare 3 multiplayer on the Xbox 360. Bots join your match,
 pick classes, move around the map, fight, play the objectives and use kill streaks. The host adds and tunes them from
 an in-game menu made for a TV and a controller.
 
-This is the Xbox 360 port of [Bot Warfare](https://github.com/ineedbots/iw5_bot_warfare) by INeedGames / INeedBots,
-building on the first Xbox 360 port, 2.4.1-xenon, by Michael Oliver. It runs as a mod for
+Bot Warfare SE is the Xbox 360 port of [Bot Warfare](https://github.com/ineedbots/iw5_bot_warfare) by INeedGames /
+INeedBots, building on the first Xbox 360 port, 2.4.1-xenon, by Michael Oliver. The SE, from its version 2.4.1-XenonSE,
+tells it apart from the original Bot Warfare and from that first port. It runs as a mod for
 [CodXe IW5](https://github.com/xecli/codxe/tree/iw5).
 
 <table>
@@ -174,7 +175,7 @@ The original Bot Warfare README, as it is in 2.4.1-xenon, is kept as [README.bot
 - [CodXe IW5](https://github.com/xecli/codxe/tree/iw5): the plugin. Install it first.
 - [Starter Pack](https://github.com/xecli/iw5-xbox-starter-pack): menu theme, fonts, Global Thermonuclear War, two test
   rooms and 20 example mods with source.
-- [Bot Warfare 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon) (this repository): bots, with a host menu
+- [Bot Warfare SE 2.4.1-XenonSE](https://github.com/xecli/iw5-bot-warfare-xenon) (this repository): bots, with a host menu
   made for a TV and a controller.
 - [IW5 Xbox Script Collection](https://github.com/xecli/IW5-Xbox-Script-Collection): game modes and gameplay scripts,
   ported from Resxt's Plutonium scripts.
