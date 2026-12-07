@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/header.jpg" width="888" alt="Bot Warfare SE 2.4.1-XenonSE: bots for Modern Warfare 3 on Xbox 360"></p>
+<p align="center"><img src="docs/images/header.png" width="888" alt="Bot Warfare SE 2.4.1-XenonSE: Xbox 360 port of Bot Warfare for MW3"></p>
 
 <p align="center">
   <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-blue" alt="Release 2.4.1-XenonSE"></a>
