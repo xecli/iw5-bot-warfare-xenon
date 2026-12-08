@@ -33,8 +33,8 @@ pick classes, move around the map, fight, play the objectives and use kill strea
 an in-game menu made for a TV and a controller.
 
 Bot Warfare SE is the Xbox 360 port of [Bot Warfare](https://github.com/ineedbots/iw5_bot_warfare) by INeedGames /
-INeedBots, building on the first Xbox 360 port, 2.4.1-xenon, by Michael Oliver. The SE, from its version 2.4.1-XenonSE,
-tells it apart from the original Bot Warfare and from that first port. It runs as a mod for
+INeedBots, building on the first Xbox 360 port, 2.4.1-xenon, by Michael Oliver. "SE" (version 2.4.1-XenonSE) tells
+this port apart from the original Bot Warfare and from that first port. It runs as a mod for
 [CodXe IW5](https://github.com/xecli/codxe/tree/iw5).
 
 <table>
@@ -159,7 +159,7 @@ If you'd like to support development, you can do so on Patreon: https://www.patr
 
 1. **Bot Warfare** by **INeedGames / INeedBots**: https://github.com/ineedbots/iw5_bot_warfare. All credit for the
    bot scripts goes to them, with the Plutonium team, the CoD4x team, tinkie101, the PeZBot team, apdonato, Ability,
-   Salvation, Xensik (gsc-tool) and the waypoint creators FragsAreUs, Aesirix, EpikIzCool, doa3, ghostwulf, LeRutY
+   Salvation, xensik (gsc-tool) and the waypoint creators FragsAreUs, Aesirix, EpikIzCool, doa3, ghostwulf, LeRutY
    and GaryTheNoTrashCougar.
 2. **The first Xbox 360 port, 2.4.1-xenon**, by **Michael Oliver (codxenon)**:
    [codxenon/iw5-bot-warfare-xenon](https://github.com/codxenon/iw5-bot-warfare-xenon). It moved Bot Warfare onto
