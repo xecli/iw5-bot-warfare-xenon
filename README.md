@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/images/header.png" width="888" alt="Bot Warfare SE 2.4.1-XenonSE: Xbox 360 port of Bot Warfare for MW3"></p>
 
 <p align="center">
-  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="https://img.shields.io/badge/release-2.4.1--XenonSE-blue" alt="Release 2.4.1-XenonSE"></a>
-  <a href="#what-you-need"><img src="https://img.shields.io/badge/platform-Xbox%20360%20%7C%20MW3%20TU24-107C10" alt="Platform: Xbox 360, MW3 TU24"></a>
-  <a href="#licence"><img src="https://img.shields.io/badge/licence-free%20use%20with%20credit-blue" alt="Licence: free use with credit"></a>
+  <a href="https://github.com/xecli/iw5-bot-warfare-xenon/releases"><img src="docs/images/badge-release.svg" alt="Release 2.4.1-XenonSE"></a>
+  <a href="#what-you-need"><img src="docs/images/badge-platform.svg" alt="Platform: Xbox 360, MW3 TU24"></a>
+  <a href="#licence"><img src="docs/images/badge-licence.svg" alt="Licence: free use with credit"></a>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
   <a href="#where-to-go-next"><b>Documentation</b></a> ·
   <a href="#get-help"><b>Get help</b></a> ·
   <a href="#support"><b>Support</b></a> ·
-  <a href="#credits-and-upstream"><b>Credits</b></a>
+  <a href="#credits"><b>Credits</b></a>
   <br>
   <sub>Release: Bot Warfare SE 2.4.1-XenonSE for CodXe IW5 v1.0.0 (Modern Warfare 3, Xbox 360, TU24)</sub>
 </p>
@@ -155,12 +155,12 @@ and what you did.
 
 If you'd like to support development, you can do so on Patreon: https://www.patreon.com/c/XeCLI.
 
-## Credits and upstream
+## Credits
 
 1. **Bot Warfare** by **INeedGames / INeedBots**: https://github.com/ineedbots/iw5_bot_warfare. All credit for the
-   bot scripts goes to them and to the people their README names: the Plutonium team, the CoD4x team, tinkie101,
-   the PeZBot team, apdonato, Ability, Salvation, Xensik (gsc-tool), and the waypoint creators FragsAreUs, Aesirix,
-   EpikIzCool, doa3, ghostwulf, LeRutY and GaryTheNoTrashCougar.
+   bot scripts goes to them, with the Plutonium team, the CoD4x team, tinkie101, the PeZBot team, apdonato, Ability,
+   Salvation, Xensik (gsc-tool) and the waypoint creators FragsAreUs, Aesirix, EpikIzCool, doa3, ghostwulf, LeRutY
+   and GaryTheNoTrashCougar.
 2. **The first Xbox 360 port, 2.4.1-xenon**, by **Michael Oliver (codxenon)**:
    [codxenon/iw5-bot-warfare-xenon](https://github.com/codxenon/iw5-bot-warfare-xenon). It moved Bot Warfare onto
    CoD Xe: the CoD Xe adapter, console menu controls, bot names from a file, bots kept between games. This repository
