@@ -12,8 +12,6 @@
   <a href="https://x.com/saveeditors"><img src="docs/images/button-x.svg" width="250" height="40" alt="Follow us on X: @saveeditors"></a>
 </p>
 
-<h1 align="center">Bot Warfare SE for MW3 Xbox 360</h1>
-
 <p align="center">
   Bots for Modern Warfare 3 multiplayer on the Xbox 360, with a host menu built for a TV and a controller.
 </p>
